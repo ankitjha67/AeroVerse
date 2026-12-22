@@ -117,14 +117,22 @@ jobs:
             echo "The release APK is debuggable."
             exit 1
           fi
+          trap 'rm -f android/key.properties "$RUNNER_TEMP/aeroverse-release.keystore"' EXIT
           APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
-          CERT="$("$APKSIGNER" verify --print-certs "$APK" | grep 'Signer #1 certificate SHA-256 digest:' | awk '{print $NF}')"
+          echo "apksigner: $APKSIGNER"
+          if ! SIGN_OUTPUT="$("$APKSIGNER" verify --print-certs "$APK" 2>&1)"; then
+            echo "$SIGN_OUTPUT"
+            echo "apksigner could not verify the release APK."
+            exit 1
+          fi
+          echo "$SIGN_OUTPUT" | grep -i 'digest' || echo "$SIGN_OUTPUT"
+          CERT="$(printf '%s\n' "$SIGN_OUTPUT" | grep -Eio 'certificate SHA-256 digest:[[:space:]]*[0-9a-f]{64}' | head -n 1 | grep -Eio '[0-9a-f]{64}$' | tr 'A-F' 'a-f' || true)"
           echo "Signing certificate SHA-256: $CERT"
           if [ "$CERT" != "$ANDROID_SIGNING_CERT_SHA256" ]; then
+            echo "$SIGN_OUTPUT"
             echo "The release APK is not signed with the expected release key."
             exit 1
           fi
-          rm -f android/key.properties "$RUNNER_TEMP/aeroverse-release.keystore"
           mkdir -p ../../dist
           cp "$APK" "../../dist/AeroVerse-${APP_VERSION}-android.apk"
           sha256sum "../../dist/AeroVerse-${APP_VERSION}-android.apk"
