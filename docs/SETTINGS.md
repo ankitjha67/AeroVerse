@@ -114,7 +114,7 @@ The Nearby relay page has:
 
 ### About
 
-**AeroVerse 0.1.2** opens information about the app.
+**AeroVerse 0.1.3** opens information about the app.
 
 ## Settings for other features
 
