@@ -456,4 +456,27 @@ The page opens from `New chat` with the `Flight group chat` choice, from `Flight
 
 `flutter analyze` found no issues. `flutter test` reported 169 passed, including 6 tests in `test/flight_group_test.dart`: the same flight number, date, and code give the same room on two sessions; a scanned group QR code joins that room; a different date or code gives a different room; invalid input and unaccepted or declined guidelines are rejected; the page joins from the profile flight number and shows the QR code; and New chat opens the page.
 
-`flutter build apk --release` built the release APK at 11:57:32, 76,060,806 bytes, SHA-256 `03DC8F622B9EECDE1CF5D2EA996E2DB9F4264BDC5792767798B54A978FA1A41A`, label `AeroVerse`, signed with the local certificate whose SHA-256 is `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`. It was installed on the OnePlus and the Xiaomi, and the installed hash matched on both. At 11:58 both phones were locked, with `mDreamingLockscreen=true`, so the flight group chat was not opened on either phone. Delivery of flight group messages between the phones was not observed. These changes are not committed or published to GitHub.
+`flutter build apk --release` built the release APK at 11:57:32, 76,060,806 bytes, SHA-256 `03DC8F622B9EECDE1CF5D2EA996E2DB9F4264BDC5792767798B54A978FA1A41A`, label `AeroVerse`, signed with the local certificate whose SHA-256 is `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`. It was installed on the OnePlus and the Xiaomi, and the installed hash matched on both. At 11:58 both phones were locked, with `mDreamingLockscreen=true`, so the flight group chat was not opened on either phone. Delivery of flight group messages between the phones was not observed. These changes were committed in `6b29ff6` and published in release 0.1.1.
+
+## 22 December 2026, releases and Android signing
+
+Commit `6b29ff6`, "Add flight group chat and prepare version 0.1.1", was pushed to `main`. CI run 50991277935 passed. Tag `v0.1.1` started release workflow run 50992968875, which published https://github.com/ankitjha67/AeroVerse/releases/tag/v0.1.1 at 2026-12-22T06:55:44Z with `AeroVerse-0.1.1-android.apk`, `AeroVerse-0.1.1-ios-unsigned.ipa`, and `SHA256SUMS.txt`.
+
+The downloaded Android APKs from releases 0.1.0 and 0.1.1 had signing certificate SHA-256 `2c0a382ead21292b191d7b5857af585145422615026e479186fc493f2b27e7b2` and `30d44e23ed59469f185c351319b24523104a70b15ac280a756de922586bab6fd`. The apps installed on the OnePlus and the Xiaomi had certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`. Android refuses an update signed with a different certificate.
+
+`apps/mobile/android/app/build.gradle.kts` now signs release builds with the key in `apps/mobile/android/key.properties` when that file exists. The file is ignored by Git. GitHub Actions restores the keystore from the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`, and checks the APK certificate. The version is 0.1.2 with versionCode 3. Commit `6e72839` pushed these changes. CI run 50996590721 failed in the Android certificate check. apksigner 37.0.0 on the runner prints `V2 Signer: certificate SHA-256 digest:`, and the check looked only for `Signer #1 certificate SHA-256 digest:`. Commit `1093f82` accepts either label and prints the apksigner output. CI run 50998849805 then passed all five jobs, and its Android APK had certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`.
+
+Local checks before the signing commit: `flutter analyze` found no issues, `flutter test` reported 169 passed, pytest reported 25 passed, ruff passed, and the Rust tests reported 26 passed. The local release APK for 0.1.2 had versionCode 3 and certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`.
+
+Tag `v0.1.2` points to commit `1093f82`. Release workflow run 51000825006 passed Checks, Android release APK, iOS release app, and Publish GitHub release. https://github.com/ankitjha67/AeroVerse/releases/tag/v0.1.2 was published at 2026-12-22T07:41:36Z and is the latest release.
+
+| File | Size in bytes | SHA-256 |
+| --- | --- | --- |
+| `AeroVerse-0.1.2-android.apk` | 76,060,714 | `d07493f8a23a8f1b782316c5947e2282402e0fc2ec3ad9e5cb4460ac304b0b94` |
+| `AeroVerse-0.1.2-ios-unsigned.ipa` | 8,389,306 | `a2aa1f313f7decd93434fbea1f2cd65825c7435fee607b52988a8644068042b6` |
+
+The downloaded files matched `SHA256SUMS.txt`. The Android APK has package `in.aeroverse.aeroverse`, versionCode 3, versionName 0.1.2, label `AeroVerse`, and certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`. The iOS app has display name AeroVerse, version 0.1.2, build 3, the compiled `App.framework`, no `kernel_blob.bin`, and no provisioning profile.
+
+`adb install -r` with the released Android APK succeeded on the OnePlus at 13:12:41 and on the Xiaomi at 13:12:48. Both phones then reported versionName 0.1.2 and versionCode 3. The OnePlus kept firstInstallTime 2026-12-14 10:33:45, and the Xiaomi kept firstInstallTime 2026-12-21 17:50:58. The APK pulled from each phone had the release SHA-256. Both phones were locked, so chats stored in the app were not checked after the update.
+
+The repository has only the `main` branch and no pull requests. All commits were made on `main`. The signing key used for these releases is the Android debug key of the development computer, whose certificate name is `CN=Android Debug`.
