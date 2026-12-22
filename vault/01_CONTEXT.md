@@ -480,3 +480,24 @@ The downloaded files matched `SHA256SUMS.txt`. The Android APK has package `in.a
 `adb install -r` with the released Android APK succeeded on the OnePlus at 13:12:41 and on the Xiaomi at 13:12:48. Both phones then reported versionName 0.1.2 and versionCode 3. The OnePlus kept firstInstallTime 2026-12-14 10:33:45, and the Xiaomi kept firstInstallTime 2026-12-21 17:50:58. The APK pulled from each phone had the release SHA-256. Both phones were locked, so chats stored in the app were not checked after the update.
 
 The repository has only the `main` branch and no pull requests. All commits were made on `main`. The signing key used for these releases is the Android debug key of the development computer, whose certificate name is `CN=Android Debug`.
+
+## 22 December 2026, README update and release 0.1.3
+
+The README was updated to mention flight group chat, list the app features, link directly to the release installation files, explain Android updates and the different signing keys of releases 0.1.0 and 0.1.1, add steps for joining a flight group chat, and add flight group chat to the platform support table.
+
+Version 0.1.3 with versionCode 4 was prepared so the release includes the updated README. Version references in the app, documentation, and workflows were updated to 0.1.3. Local checks: `flutter analyze` found no issues, `flutter test` reported 169 passed, pytest reported 25 passed, ruff passed, and the Rust tests reported 26 passed. The local release APK had versionCode 4, versionName 0.1.3, and certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`.
+
+Commit `6bcda2c`, "Update the README and prepare version 0.1.3", was pushed to `main`. CI run 51006338644 passed all five jobs, and its Android check reported certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`.
+
+Tag `v0.1.3` points to commit `6bcda2c`. Release workflow run 51008581729 passed. https://github.com/ankitjha67/AeroVerse/releases/tag/v0.1.3 was published at 2026-12-22T08:28:11Z and is the latest release.
+
+| File | Size in bytes | SHA-256 |
+| --- | --- | --- |
+| `AeroVerse-0.1.3-android.apk` | 76,060,714 | `9fb891b460dd733dc0921c08a96680ec79764c29abd9285f422e1182a9ff4a17` |
+| `AeroVerse-0.1.3-ios-unsigned.ipa` | 8,389,318 | `a816c757d8074e51eca0d87abf6b1c0c5f1028f7fda5dd257b8558d7388da1cf` |
+
+The downloaded files matched `SHA256SUMS.txt`. The Android APK has versionCode 4, versionName 0.1.3, label `AeroVerse`, and certificate SHA-256 `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`. The iOS app has display name AeroVerse, version 0.1.3, build 4, no `kernel_blob.bin`, and no provisioning profile. The README at tag `v0.1.3` contains the Features section and names 0.1.3 as the latest release.
+
+Before the update, both phones had versionName 0.1.2. `adb install -r` with the released 0.1.3 Android APK succeeded on the OnePlus at 13:59:34 and on the Xiaomi at 13:59:42. Both then reported versionName 0.1.3 and versionCode 4, kept their original firstInstallTime, and the APK pulled from each phone matched the release SHA-256.
+
+The README on `main` was read from GitHub and contains the Features section. GitHub reports the repository visibility as public.
