@@ -8,6 +8,7 @@ import 'below_tracker.dart';
 import 'bluetooth_link.dart';
 import 'chat_store.dart';
 import 'flight_context.dart';
+import 'flight_group.dart';
 import 'location_fix.dart';
 import 'nearby_room.dart';
 import 'notifications.dart';
@@ -295,6 +296,43 @@ class CabinSession {
         : 'Joined ${room.name} as a designated participant.';
     _persistRelay();
     relay.startRequestListener();
+    return room;
+  }
+
+  /// Joins the group chat for a flight number and flight date with its shared room code.
+  ///
+  /// The same flight number, date, and code open the same group on every device.
+  /// Joining turns on the chat settings for local Wi-Fi, as accepting a scanned QR code does.
+  Future<RelayRoom?> joinFlightGroup(String flightNumber, String flightDate, String code) async {
+    if (!guidelinesAccepted || guidelinesDeclined) {
+      relay.status = 'Accept the safety guidelines before joining a flight group chat.';
+      safetyStatus = relay.status;
+      return null;
+    }
+    final flightProblem = flightNumberProblem(flightNumber);
+    if (flightProblem != null) {
+      relay.status = flightProblem;
+      return null;
+    }
+    final date = parseFlightDate(flightDate);
+    if (date == null) {
+      relay.status = 'Enter the flight date as YYYY-MM-DD, for example 2026-12-22.';
+      return null;
+    }
+    final name = flightGroupName(flightNumber, date);
+    final alreadyJoined = relay.rooms.any((room) => room.name == name && room.code == normalizeRoomCode(code));
+    final room = joinRelayRoom(name, code, kind: 'group');
+    if (room == null) {
+      return null;
+    }
+    await enableChatSettings();
+    relay.status = alreadyJoined
+        ? 'Already joined $name. Chat settings for local Wi-Fi are on.'
+        : 'Joined $name. Share its room code or QR code only with passengers on this flight who should join. Chat settings for local Wi-Fi are on.';
+    if (!policy.allows(Transport.wifiLocal)) {
+      relay.status = '${relay.status} Chat over local Wi-Fi is still denied by the radio policy, for example when crew permission is off or the region does not allow it.';
+    }
+    _persistRelay();
     return room;
   }
 

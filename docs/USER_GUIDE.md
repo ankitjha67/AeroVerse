@@ -51,6 +51,24 @@ When a chat request arrives, AeroVerse shows "<name> wants to chat" with the con
 
 Pending requests also appear on the **Nearby relay** page under the individual conversation, with **Approve <name>** and **Decline**.
 
+## Join a flight group chat
+
+A flight group chat is a group chat named after the flight number and the flight date, for example `Flight AI101 on 2026-12-22`. Passengers on the same flight join the same group with a shared room code or by scanning the group QR code. The same flight number on another date is a separate group.
+
+1. Accept the safety guidelines.
+2. Open **New chat**, choose **Flight group chat**, and tap **Continue**. You can also open **Flight group chat** from **Tools**, then **Nearby relay**, or from **Settings**, then **Profile and user cards**, below **Flight number**.
+3. Check the **Flight number**. It is filled from your profile when your profile has a flight number.
+4. Check the **Flight date**, or tap the calendar icon to choose it.
+5. To start the group, tap **Create room code**. To join a group that someone else started, enter the **Room code** they shared.
+6. Tap **Join flight group chat**. Joining turns on the chat settings for local Wi-Fi.
+7. Tap **Show group QR code** to share the group, and tap **Open flight group chat** to write in it.
+
+Other passengers can also tap **Scan QR code** and accept the group QR code.
+
+The flight number and date are public, so the room code keeps the group limited to people who received it. Anyone who has the room code or QR code can join and read the group. Share it only with passengers on this flight who should join.
+
+Joined flight group chats are listed on the Flight group chat page and under **Joined rooms** on the Nearby relay page.
+
 ## Start a conversation with a name and code
 
 1. Open **Tools**, then **Nearby relay**.

@@ -103,7 +103,8 @@ The Nearby relay page has:
 | Relay chat for joined rooms | Sends, receives, and forwards encrypted messages for rooms joined on this device |
 | Bluetooth relay | Carries encrypted messages and chat requests for joined conversations over Bluetooth. Android only. |
 | Name shown with your relay messages | The name other participants see with your messages |
-| Join a conversation | **Group chat** or **Individual conversation**, name, **Room code**, **Create room code**, and **Scan QR code** |
+| Join a conversation | **Group chat** or **Individual conversation**, name, **Room code**, **Create room code**, **Scan QR code**, and **Flight group chat** |
+| Flight group chat | **Flight number**, **Flight date**, **Room code**, **Create room code**, **Join flight group chat**, and **Scan QR code**. Joining turns on the chat settings for local Wi-Fi. |
 | Joined rooms | Open a conversation, show its QR code, leave it, and approve or decline people in individual conversations |
 | Check current network | Shows the Wi-Fi network, this device's address, the gateway, and participants who sent signed messages |
 
@@ -113,7 +114,7 @@ The Nearby relay page has:
 
 ### About
 
-**AeroVerse 0.1.0** opens information about the app.
+**AeroVerse 0.1.1** opens information about the app.
 
 ## Settings for other features
 

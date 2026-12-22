@@ -9,14 +9,14 @@ on:
       tag:
         description: Release tag to create or update
         required: true
-        default: v0.1.0
+        default: v0.1.1
 
 permissions:
   contents: write
 
 env:
   FLUTTER_VERSION: '3.47.2'
-  APP_VERSION: '0.1.0'
+  APP_VERSION: '0.1.1'
 
 jobs:
   checks:
@@ -153,6 +153,8 @@ jobs:
           - AeroVerse-${APP_VERSION}-android.apk: Android release build. Installation steps are in docs/INSTALLATION.md.
           - AeroVerse-${APP_VERSION}-ios-unsigned.ipa: iOS release build without an Apple distribution signature. Sign it with an Apple developer identity before installing it on an iPhone or iPad. Steps are in docs/INSTALLATION.md.
           - SHA256SUMS.txt: SHA-256 checksums.
+
+          New in 0.1.1: Flight group chat, a group chat named after the flight number and flight date that passengers join with a shared room code or QR code. It opens from New chat, Nearby relay, and Profile and user cards. See docs/USER_GUIDE.md.
 
           The Flutter debug banner is turned off on Android and iOS.
           iOS feature limits are listed in README.md under Platform support."

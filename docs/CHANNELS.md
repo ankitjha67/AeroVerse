@@ -87,7 +87,7 @@ On Android, a device listens for chat requests over local Wi-Fi after the guidel
 | --- | --- | --- |
 | Participants | You and one other person | Everyone who joined with the room name and code |
 | Approval | Messages from the other person stay hidden until you approve their key fingerprint. Messages from anyone else are ignored. | Participants who joined with the name and code can take part |
-| Starting | Personal QR code, individual conversation QR code, or name and code with **Individual conversation** selected | Room QR code, or name and code with **Group chat** selected |
+| Starting | Personal QR code, individual conversation QR code, or name and code with **Individual conversation** selected | Room QR code, name and code with **Group chat** selected, or **Flight group chat** with the flight number, flight date, and shared room code |
 
 Compare the key fingerprint shown in the request with the fingerprint on the other person's phone before approving.
 

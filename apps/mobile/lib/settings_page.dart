@@ -487,13 +487,13 @@ class _SettingsPageState extends State<SettingsPage> {
           Card(
             child: ListTile(
               leading: const Icon(Icons.info_outline, color: AeroColors.textSecondary),
-              title: const Text('AeroVerse 0.1.0'),
+              title: const Text('AeroVerse 0.1.1'),
               subtitle: const Text('Offline-first cabin companion. Local encryption with ChaCha20-Poly1305.'),
               onTap: () {
                 showAboutDialog(
                   context: context,
                   applicationName: 'AeroVerse',
-                  applicationVersion: '0.1.0',
+                  applicationVersion: '0.1.1',
                   children: const <Widget>[
                     Text('Offline-first cabin companion for air travelers.'),
                     SizedBox(height: 8),

@@ -13,6 +13,7 @@ import 'file_picker.dart';
 import 'chat_store.dart';
 import 'comfort_page.dart';
 import 'converter_page.dart';
+import 'flight_group_page.dart';
 import 'flight_page.dart';
 import 'jetlag_page.dart';
 import 'meeting_planner_page.dart';
@@ -125,6 +126,18 @@ class _ChatHomePageState extends State<ChatHomePage> {
       context: context,
       builder: (context) => const _NewChatDialog(),
     );
+    if (!mounted) {
+      return;
+    }
+    if (created != null && created.length == 2 && created[1] == 'flight') {
+      await Navigator.of(context).push(
+        AeroPageRoute<void>(builder: (_) => FlightGroupPage(session: session)),
+      );
+      if (mounted) {
+        _refresh(() {});
+      }
+      return;
+    }
     if (created != null && created.length == 2) {
       _refresh(() => session.createChat(created[0], created[1]));
     }
@@ -693,18 +706,15 @@ class _NewChatDialogState extends State<_NewChatDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final flight = _kind == 'flight';
     return AlertDialog(
       title: const Text('New chat'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          TextField(
-            controller: _name,
-            decoration: const InputDecoration(labelText: 'Chat name'),
-          ),
-          const SizedBox(height: 12),
           Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: <Widget>[
               ChoiceChip(
                 label: const Text('Direct'),
@@ -716,15 +726,31 @@ class _NewChatDialogState extends State<_NewChatDialog> {
                 selected: _kind == 'group',
                 onSelected: (_) => setState(() => _kind = 'group'),
               ),
+              ChoiceChip(
+                label: const Text('Flight group chat'),
+                selected: flight,
+                onSelected: (_) => setState(() => _kind = 'flight'),
+              ),
             ],
           ),
+          const SizedBox(height: 12),
+          if (flight)
+            const Text(
+              'A flight group chat is named after the flight number and flight date. Passengers join it with a shared room code or its QR code.',
+              style: TextStyle(fontSize: 13, color: AeroColors.textSecondary, height: 1.4),
+            )
+          else
+            TextField(
+              controller: _name,
+              decoration: const InputDecoration(labelText: 'Chat name'),
+            ),
         ],
       ),
       actions: <Widget>[
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
         FilledButton(
           onPressed: () => Navigator.pop(context, <String>[_name.text, _kind]),
-          child: const Text('Create chat'),
+          child: Text(flight ? 'Continue' : 'Create chat'),
         ),
       ],
     );
@@ -1715,7 +1741,7 @@ class _AppDrawer extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Cabin companion - v0.1.0',
+                  'Cabin companion - v0.1.1',
                   style: TextStyle(fontSize: 13, color: AeroColors.textOnDark.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 8),

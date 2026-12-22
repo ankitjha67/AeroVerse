@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'cabin_session.dart';
 import 'chat_ui.dart';
 import 'file_picker.dart';
+import 'flight_group_page.dart';
 import 'profile_photo.dart';
 import 'qr_invite.dart';
 import 'qr_page.dart';
@@ -485,6 +486,21 @@ class _ProfilePageState extends State<ProfilePage> {
           const SectionHeader('This flight'),
           _field('seat', 'Seat number', helper: 'For example 12A. Change it if you move seats.', capitalization: TextCapitalization.characters),
           _field('flightNumber', 'Flight number', helper: 'For example AI 101', capitalization: TextCapitalization.characters),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: () async {
+                await Navigator.of(context).push(
+                  AeroPageRoute<void>(builder: (_) => FlightGroupPage(session: session)),
+                );
+                if (mounted) {
+                  setState(() {});
+                }
+              },
+              icon: const Icon(Icons.groups_outlined, size: 18),
+              label: const Text('Flight group chat'),
+            ),
+          ),
           Row(
             children: [
               Expanded(child: _field('origin', 'From airport', capitalization: TextCapitalization.characters)),

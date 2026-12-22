@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'cabin_session.dart';
 import 'chat_ui.dart';
+import 'flight_group_page.dart';
 import 'relay_protocol.dart';
 import 'relay_signing.dart';
 import 'network_info.dart';
@@ -459,6 +460,18 @@ class _RelayPageState extends State<RelayPage> {
                 },
                 icon: const Icon(Icons.qr_code_scanner, size: 18),
                 label: const Text('Scan QR code'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  await Navigator.of(context).push(
+                    AeroPageRoute<void>(builder: (_) => FlightGroupPage(session: widget.session)),
+                  );
+                  if (mounted) {
+                    setState(() {});
+                  }
+                },
+                icon: const Icon(Icons.flight, size: 18),
+                label: const Text('Flight group chat'),
               ),
             ],
           ),

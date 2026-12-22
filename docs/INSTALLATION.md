@@ -12,7 +12,7 @@
 
 ### Install the release APK
 
-1. Open the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page and download `AeroVerse-0.1.0-android.apk`.
+1. Open the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page and download `AeroVerse-0.1.1-android.apk`.
 2. Optionally compare its SHA-256 checksum with `SHA256SUMS.txt`.
 3. Open the APK on the phone. If Android asks, allow installation from that app, such as the browser or file manager.
 4. Tap **Install**, then open **AeroVerse**.
@@ -24,7 +24,7 @@ The app name on the home screen is **AeroVerse**. The release build does not sho
 
 ```text
 adb devices
-adb -s <device-serial> install -r AeroVerse-0.1.0-android.apk
+adb -s <device-serial> install -r AeroVerse-0.1.1-android.apk
 ```
 
 `-r` updates an existing installation and keeps its data when the installed app has the same signature.
@@ -44,7 +44,7 @@ AeroVerse asks for a permission only when the feature that needs it is used.
 
 ## iOS
 
-The iOS release on GitHub is `AeroVerse-0.1.0-ios-unsigned.ipa`. It is built in release mode on a macOS runner and is not signed with an Apple distribution certificate. Apple requires every app installed on an iPhone or iPad to be signed, so sign it before installing.
+The iOS release on GitHub is `AeroVerse-0.1.1-ios-unsigned.ipa`. It is built in release mode on a macOS runner and is not signed with an Apple distribution certificate. Apple requires every app installed on an iPhone or iPad to be signed, so sign it before installing.
 
 The iOS app shows the name **AeroVerse** and does not show a DEBUG label.
 
