@@ -60,7 +60,7 @@ jobs:
       - name: Test
         run: flutter test
       - name: Check that the debug banner is disabled
-        run: grep -q 'debugShowCheckedModeBanner: false' lib/main.dart
+        run: "grep -q 'debugShowCheckedModeBanner: false' lib/main.dart"
 
   android:
     name: Android release APK
