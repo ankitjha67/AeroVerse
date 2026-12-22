@@ -14,7 +14,8 @@ permissions:
 
 env:
   FLUTTER_VERSION: '3.47.2'
-  APP_VERSION: '0.1.1'
+  APP_VERSION: '0.1.2'
+  ANDROID_SIGNING_CERT_SHA256: 'd39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6'
 
 jobs:
   rust:
@@ -81,6 +82,26 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Restore the release signing key
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "The ANDROID_KEYSTORE_BASE64 secret is missing. The release APK must be signed with the release key."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/aeroverse-release.keystore"
+          {
+            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+            echo "keyPassword=$ANDROID_KEY_PASSWORD"
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "storeFile=$RUNNER_TEMP/aeroverse-release.keystore"
+          } > android/key.properties
       - name: Build release APK
         run: flutter build apk --release
       - name: Check release APK
@@ -96,6 +117,14 @@ jobs:
             echo "The release APK is debuggable."
             exit 1
           fi
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
+          CERT="$("$APKSIGNER" verify --print-certs "$APK" | grep 'Signer #1 certificate SHA-256 digest:' | awk '{print $NF}')"
+          echo "Signing certificate SHA-256: $CERT"
+          if [ "$CERT" != "$ANDROID_SIGNING_CERT_SHA256" ]; then
+            echo "The release APK is not signed with the expected release key."
+            exit 1
+          fi
+          rm -f android/key.properties "$RUNNER_TEMP/aeroverse-release.keystore"
           mkdir -p ../../dist
           cp "$APK" "../../dist/AeroVerse-${APP_VERSION}-android.apk"
           sha256sum "../../dist/AeroVerse-${APP_VERSION}-android.apk"

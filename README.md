@@ -4,7 +4,7 @@ AeroVerse is an offline-first cabin companion for air travelers. It has local ch
 
 India is the default region. The radio policy fails closed: AeroVerse never turns on, switches, or probes a radio, and it sends only when the carrier, the device radio setting, and the crew permission all allow the selected transport.
 
-AeroVerse is a development release, version 0.1.1. It is not a certified product, it is not an emergency or safety channel, and it does not use OpenMLS. Local data is encrypted with ChaCha20-Poly1305.
+AeroVerse is a development release, version 0.1.2. It is not a certified product, it is not an emergency or safety channel, and it does not use OpenMLS. Local data is encrypted with ChaCha20-Poly1305.
 
 ## Documentation
 
@@ -24,8 +24,8 @@ Engineering status is recorded in [vault/01_CONTEXT.md](vault/01_CONTEXT.md). Th
 
 Release builds are attached to the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page:
 
-- `AeroVerse-0.1.1-android.apk`: Android release build.
-- `AeroVerse-0.1.1-ios-unsigned.ipa`: iOS release build without an Apple distribution signature. It must be signed with an Apple developer identity before it can be installed on an iPhone or iPad. See [Installation](docs/INSTALLATION.md#ios).
+- `AeroVerse-0.1.2-android.apk`: Android release build.
+- `AeroVerse-0.1.2-ios-unsigned.ipa`: iOS release build without an Apple distribution signature. It must be signed with an Apple developer identity before it can be installed on an iPhone or iPad. See [Installation](docs/INSTALLATION.md#ios).
 - `SHA256SUMS.txt`: checksums of the release files.
 
 The Flutter debug banner is turned off, so neither the Android app nor the iOS app shows a DEBUG label.

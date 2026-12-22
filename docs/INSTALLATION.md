@@ -12,7 +12,7 @@
 
 ### Install the release APK
 
-1. Open the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page and download `AeroVerse-0.1.1-android.apk`.
+1. Open the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page and download `AeroVerse-0.1.2-android.apk`.
 2. Optionally compare its SHA-256 checksum with `SHA256SUMS.txt`.
 3. Open the APK on the phone. If Android asks, allow installation from that app, such as the browser or file manager.
 4. Tap **Install**, then open **AeroVerse**.
@@ -24,7 +24,7 @@ The app name on the home screen is **AeroVerse**. The release build does not sho
 
 ```text
 adb devices
-adb -s <device-serial> install -r AeroVerse-0.1.1-android.apk
+adb -s <device-serial> install -r AeroVerse-0.1.2-android.apk
 ```
 
 `-r` updates an existing installation and keeps its data when the installed app has the same signature.
@@ -44,7 +44,7 @@ AeroVerse asks for a permission only when the feature that needs it is used.
 
 ## iOS
 
-The iOS release on GitHub is `AeroVerse-0.1.1-ios-unsigned.ipa`. It is built in release mode on a macOS runner and is not signed with an Apple distribution certificate. Apple requires every app installed on an iPhone or iPad to be signed, so sign it before installing.
+The iOS release on GitHub is `AeroVerse-0.1.2-ios-unsigned.ipa`. It is built in release mode on a macOS runner and is not signed with an Apple distribution certificate. Apple requires every app installed on an iPhone or iPad to be signed, so sign it before installing.
 
 The iOS app shows the name **AeroVerse** and does not show a DEBUG label.
 
@@ -97,7 +97,22 @@ flutter build apk --release
 
 The Android release APK is written to `apps/mobile/build/app/outputs/flutter-apk/app-release.apk`.
 
-The release build is signed with the Android debug key from the build machine, as configured in `apps/mobile/android/app/build.gradle.kts`. This lets it update an earlier installation signed with the same key. Builds from different machines can have different debug keys. If Android refuses an update because the signatures differ, export your data first as described in [Safety guidelines](SAFETY_GUIDELINES.md#keep-a-copy-before-uninstalling), uninstall the old app, and install the new one. For distribution through an app store, configure your own release signing key.
+`apps/mobile/android/app/build.gradle.kts` signs the release build with the key described in `apps/mobile/android/key.properties` when that file exists. Without that file, the release build uses the Android debug key of the build machine, and builds from different machines can have different debug keys.
+
+GitHub Actions restores the release signing key from repository secrets and checks that the APK certificate SHA-256 is `d39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6`. From version 0.1.2, release APKs use this key. The Android APKs in releases 0.1.0 and 0.1.1 were signed with different keys.
+
+Android refuses to install an update that is signed with a different key from the installed app. If that happens, export your data first as described in [Safety guidelines](SAFETY_GUIDELINES.md#keep-a-copy-before-uninstalling), uninstall the old app, and install the new one.
+
+The local `key.properties` file has these entries:
+
+```text
+storePassword=<keystore password>
+keyPassword=<key password>
+keyAlias=<key alias>
+storeFile=<path to the keystore>
+```
+
+`key.properties` and keystore files are excluded from version control. Keep a private backup of the signing key so later releases can update installed copies. For distribution through an app store, configure the signing key that the store requires.
 
 ## Update
 
