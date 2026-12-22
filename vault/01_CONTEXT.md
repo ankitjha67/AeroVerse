@@ -438,4 +438,10 @@ The iOS project was generated under `apps/mobile/ios` with bundle identifier `in
 
 The iOS app was not built on this Windows computer. Installation on an iPhone and iOS behavior were not observed.
 
-Documentation for installation, use, communication channels, settings, safety guidelines, and CI was added in `README.md` and `docs/`. GitHub Actions workflows for CI and release builds were added in `.github/workflows/`. Their results on GitHub were not yet observed.
+Documentation for installation, use, communication channels, settings, safety guidelines, and CI was added in `README.md` and `docs/`. GitHub Actions workflows for CI and release builds were added in `.github/workflows/`.
+
+The private repository `https://github.com/ankitjha67/AeroVerse` was created and `main` was pushed. The first CI run, 50976083135, failed before any job started because line 63 of `.github/workflows/ci.yml` had an unquoted value containing a colon. After quoting that command, CI run 50976205466 on commit `187c437` passed all five jobs: Flutter analyze and tests, Python, Rust, iOS release app, and Android release APK.
+
+The CI artifacts were downloaded. `AeroVerse-0.1.0-android.apk` is 75,470,642 bytes, SHA-256 `4FC1EA1818C44913ED6FF49BF5A955EE64E779D74206D4D86AD12CD2EE81A10D`, with label `AeroVerse` and signature certificate `CN=Android Debug`. `AeroVerse-0.1.0-ios-unsigned.ipa` is 8,311,640 bytes, SHA-256 `78BB906DF5ACEB6D272437DEA88F7F6EB1D84C95EB8355411282F9390D356B10`. Its `Info.plist` has `CFBundleDisplayName` AeroVerse, bundle identifier `in.aeroverse.aeroverse`, and minimum iOS 15.0. It contains the compiled `App.framework` and no `kernel_blob.bin`. The app bundle has no distribution signature or provisioning profile. It was not installed on an iPhone.
+
+Device screenshots and exported data under `design-proposals` subfolders are excluded from the repository.

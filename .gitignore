@@ -11,6 +11,8 @@ __pycache__/
 # Build output
 build/
 **/build/
+dist/
+dist-ci/
 crates/*/target/
 coverage/
 
