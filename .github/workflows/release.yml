@@ -9,14 +9,14 @@ on:
       tag:
         description: Release tag to create or update
         required: true
-        default: v0.1.3
+        default: v0.1.4
 
 permissions:
   contents: write
 
 env:
   FLUTTER_VERSION: '3.47.2'
-  APP_VERSION: '0.1.3'
+  APP_VERSION: '0.1.4'
   ANDROID_SIGNING_CERT_SHA256: 'd39c4ce7e48a56b560b9135b5ca587253c762b92f24442c3c3c1b9ade25190c6'
 
 jobs:
@@ -191,11 +191,17 @@ jobs:
           - AeroVerse-${APP_VERSION}-ios-unsigned.ipa: iOS release build without an Apple distribution signature. Sign it with an Apple developer identity before installing it on an iPhone or iPad. Steps are in docs/INSTALLATION.md.
           - SHA256SUMS.txt: SHA-256 checksums.
 
-          The README now lists the app features, links directly to the installation files, explains Android updates, and includes steps for joining a flight group chat.
+          Offline What's below: the map and worldwide places are stored in the app, using Natural Earth map data, which is in the public domain, and GeoNames places, licensed under CC BY 4.0. The map and places work without Wi-Fi or mobile data and use no map API key. Where you are names the country, state or region, sea, lake, or geographic area below the position.
+
+          Flight path: while Follow position is on, positions from the device location are recorded and drawn on the offline map. The Flight path card shows the recorded positions and the distance along the path.
+
+          iOS location: the iOS app includes location support for What's below. It has not been observed on an iPhone.
+
+          The README lists the app features, links directly to the installation files, explains Android updates, and includes steps for joining a flight group chat.
 
           Flight group chat: a group chat named after the flight number and flight date that passengers join with a shared room code or QR code. It opens from New chat, Nearby relay, and Profile and user cards. See docs/USER_GUIDE.md.
 
-          The Android APK in this release is signed with the same key as release 0.1.2 and the AeroVerse builds installed from the development computer, so it can be installed over those builds and keep their data. The Android APKs in releases 0.1.0 and 0.1.1 were signed with different keys. Android does not install an update signed with a different key. Export your data from Settings, Safety and reports, before uninstalling an earlier build to install this one. Later releases use the same key as this release.
+          The Android APK in this release is signed with the same key as releases 0.1.2 and 0.1.3 and the AeroVerse builds installed from the development computer, so it can be installed over those builds and keep their data. The Android APKs in releases 0.1.0 and 0.1.1 were signed with different keys. Android does not install an update signed with a different key. Export your data from Settings, Safety and reports, before uninstalling an earlier build to install this one. Later releases use the same key as this release.
 
           The Flutter debug banner is turned off on Android and iOS.
           iOS feature limits are listed in README.md under Platform support."

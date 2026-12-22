@@ -114,7 +114,7 @@ The Nearby relay page has:
 
 ### About
 
-**AeroVerse 0.1.3** opens information about the app.
+**AeroVerse 0.1.4** opens information about the app.
 
 ## Settings for other features
 
@@ -126,4 +126,5 @@ The Nearby relay page has:
 | What's below with **Follow position** | Location permission and a location provider that is already on |
 | Noise level | Microphone permission |
 | Profile photo, QR code from an image, attachments, export | File access through the Android picker |
-| Flight tracker, current weather, map tiles, currency rates | Internet connection |
+| Flight tracker, current weather, currency rates | Internet connection |
+| What's below map and places | None. The map and places are stored in the app and work without Wi-Fi or mobile data. |

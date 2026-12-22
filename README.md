@@ -4,7 +4,7 @@ AeroVerse is an offline-first cabin companion for air travelers. It has local ch
 
 India is the default region. The radio policy fails closed: AeroVerse never turns on, switches, or probes a radio, and it sends only when the carrier, the device radio setting, and the crew permission all allow the selected transport.
 
-AeroVerse is a development release, version 0.1.3. It is not a certified product, it is not an emergency or safety channel, and it does not use OpenMLS. Local data is encrypted with ChaCha20-Poly1305.
+AeroVerse is a development release, version 0.1.4. It is not a certified product, it is not an emergency or safety channel, and it does not use OpenMLS. Local data is encrypted with ChaCha20-Poly1305.
 
 ## Documentation
 
@@ -30,24 +30,24 @@ Engineering status is recorded in [vault/01_CONTEXT.md](vault/01_CONTEXT.md). Th
 - **Encrypted messages and storage.** Relay message content is encrypted, and each frame is signed by the sending device. Data stored on the device is encrypted with ChaCha20-Poly1305.
 - **Profile cards.** A card can include a name, bio, seat number, flight number, cabin status, languages, interests, and other details. A profile photo is saved encrypted on the device on Android.
 - **Safety controls.** The safety guidelines must be accepted before any feature is available. Declining leaves every feature unavailable until the app is opened again and the guidelines are accepted. Messages can be reported, and senders can be blocked or muted. Reports stay on the device until they are exported.
-- **Cabin tools.** What's below shows nearby places from an offline list. Other tools include a packing checklist, emergency information, airport information, a phrasebook, a unit converter, a jet lag calculator, and travel tools.
+- **Cabin tools.** What's below shows nearby places and an offline world map from data stored in the app, using Natural Earth map data and GeoNames places. It needs no Wi-Fi, mobile data, or map API key. While Follow position is on, What's below records the flight path from the device location and draws it on the offline map. Other tools include a packing checklist, emergency information, airport information, a phrasebook, a unit converter, a jet lag calculator, and travel tools.
 - **Settings in one place.** Profile, notifications and sounds, region, communication, nearby relay, safety and reports, and app information are on the Settings page.
 
 ## Download
 
-The latest release is [AeroVerse 0.1.3](https://github.com/ankitjha67/AeroVerse/releases/tag/v0.1.3). All release builds are on the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page:
+The latest release is [AeroVerse 0.1.4](https://github.com/ankitjha67/AeroVerse/releases/tag/v0.1.4). All release builds are on the [GitHub releases](https://github.com/ankitjha67/AeroVerse/releases) page:
 
-- [`AeroVerse-0.1.3-android.apk`](https://github.com/ankitjha67/AeroVerse/releases/download/v0.1.3/AeroVerse-0.1.3-android.apk): Android release build.
-- [`AeroVerse-0.1.3-ios-unsigned.ipa`](https://github.com/ankitjha67/AeroVerse/releases/download/v0.1.3/AeroVerse-0.1.3-ios-unsigned.ipa): iOS release build without an Apple distribution signature. It must be signed with an Apple developer identity before it can be installed on an iPhone or iPad. See [Installation](docs/INSTALLATION.md#ios).
-- [`SHA256SUMS.txt`](https://github.com/ankitjha67/AeroVerse/releases/download/v0.1.3/SHA256SUMS.txt): checksums of the release files.
+- [`AeroVerse-0.1.4-android.apk`](https://github.com/ankitjha67/AeroVerse/releases/download/v0.1.4/AeroVerse-0.1.4-android.apk): Android release build.
+- [`AeroVerse-0.1.4-ios-unsigned.ipa`](https://github.com/ankitjha67/AeroVerse/releases/download/v0.1.4/AeroVerse-0.1.4-ios-unsigned.ipa): iOS release build without an Apple distribution signature. It must be signed with an Apple developer identity before it can be installed on an iPhone or iPad. See [Installation](docs/INSTALLATION.md#ios).
+- [`SHA256SUMS.txt`](https://github.com/ankitjha67/AeroVerse/releases/download/v0.1.4/SHA256SUMS.txt): checksums of the release files.
 
 The Flutter debug banner is turned off, so neither the Android app nor the iOS app shows a DEBUG label.
 
 ### Updating Android
 
-From version 0.1.2, the Android release APK is signed with one key, and GitHub Actions checks its signing certificate. It installed over the earlier builds on the two Android test phones, and both phones kept their original first installation time.
+From version 0.1.2, the Android release APK is signed with one key, and GitHub Actions checks its signing certificate. Release 0.1.3 installed over the earlier builds on the two Android test phones, and both phones kept their original first installation time.
 
-The Android APKs in releases 0.1.0 and 0.1.1 were signed with different keys. Android refuses to install an update signed with a different key. If you installed one of those APKs, export your data from **Settings**, then **Safety and reports**, before you uninstall it and install 0.1.3. See [Installation](docs/INSTALLATION.md#build-from-source).
+The Android APKs in releases 0.1.0 and 0.1.1 were signed with different keys. Android refuses to install an update signed with a different key. If you installed one of those APKs, export your data from **Settings**, then **Safety and reports**, before you uninstall it and install 0.1.4. See [Installation](docs/INSTALLATION.md#build-from-source).
 
 ## Quick start
 
@@ -84,8 +84,9 @@ Details are in the [User guide](docs/USER_GUIDE.md) and [Settings](docs/SETTINGS
 | Bluetooth relay | Yes, observed between two Android phones | Not available. The Bluetooth switch says that Bluetooth relay is available on Android phones. |
 | Message and chat request notifications and notification sounds | Yes | Not available. The iOS notification channel is not implemented. Chat requests still appear as a dialog inside the app while it is open. |
 | File attachments, profile photo selection, QR code from an image, and export to a file | Yes | Not available. These use the Android file picker. |
-| Device location for What's below, microphone for noise level, and pressure sensor | Yes, when the device provides them | Not available |
-| Flight tracker, weather, map tiles, and currency rates | Need an internet connection | Need an internet connection |
+| Device location for What's below, microphone for noise level, and pressure sensor | Yes, when the device provides them | Location support is included in the iOS source and has not been compiled or observed on an iPhone. Microphone and pressure sensor are not available. |
+| Offline map and worldwide places in What's below | Yes, stored in the app | Included in the app files. The iOS app with this change has not been built. |
+| Flight tracker, weather, and currency rates | Need an internet connection | Need an internet connection |
 
 ## Checks
 
@@ -108,6 +109,8 @@ crates/mls_core/    Rust room state, radio policy, encrypted store, and queue
 packages/domain/    Python domain logic for flight context, offline packs, and places
 tests/              Python tests
 data/places/        Offline places list used by What's below
+apps/mobile/assets/offline_map/  Offline map from Natural Earth and worldwide places from GeoNames, with attribution
+scripts/build_offline_map.py  Converts the downloaded Natural Earth and GeoNames files into the bundled offline map
 docs/               Installation, usage, channels, settings, safety, and CI guides
 vault/              PRD, live context, tasks, handoff, architecture, and contracts
 design-proposals/   Design previews for the Cabin Night interface

@@ -13,6 +13,7 @@ import 'location_fix.dart';
 import 'nearby_room.dart';
 import 'notifications.dart';
 import 'emoji_picker.dart';
+import 'offline_map_data.dart';
 import 'offline_pack.dart';
 import 'places.dart';
 import 'radio_policy.dart';
@@ -48,7 +49,10 @@ class SharedProfileCard {
 /// Returns the personal invitation in a card message when it belongs to the key that signed that message.
 QrInvite? verifiedPersonalInvite(String text, MessageSender? sender) {
   final invite = personalInviteFromCard(text);
-  if (invite == null || sender == null || !sender.signatureVerified || sender.publicKey.isEmpty) {
+  if (invite == null ||
+      sender == null ||
+      !sender.signatureVerified ||
+      sender.publicKey.isEmpty) {
     return null;
   }
   return invite.publicKey == sender.publicKey.toLowerCase() ? invite : null;
@@ -104,18 +108,24 @@ class CabinSession {
   }
 
   void _notifyChatRequest(RelayRoom room, PendingPeer peer) {
-    if (!guidelinesAccepted || guidelinesDeclined || !notifications.notificationsEnabled) {
+    if (!guidelinesAccepted ||
+        guidelinesDeclined ||
+        !notifications.notificationsEnabled) {
       return;
     }
-    final id = ('request|${room.roomHex}|${peer.senderId}'.hashCode) & 0x7fffffff;
-    messageNotifications.showChatRequest(
+    final id =
+        ('request|${room.roomHex}|${peer.senderId}'.hashCode) & 0x7fffffff;
+    messageNotifications
+        .showChatRequest(
       id: id,
       title: '${peer.name} wants to chat',
-      body: 'Conversation: ${room.name}. Key fingerprint: ${peer.fingerprint}. Accept or decline.',
+      body:
+          'Conversation: ${room.name}. Key fingerprint: ${peer.fingerprint}. Accept or decline.',
       sound: notifications.sound,
       roomHex: room.roomHex,
       senderId: peer.senderId,
-    ).then((posted) {
+    )
+        .then((posted) {
       if (!posted) {
         messageNotifications.playSound(notifications.sound);
       }
@@ -138,14 +148,16 @@ class CabinSession {
   /// and confirms the Bluetooth settings for this session. It does not turn Bluetooth on in Android.
   Future<void> setBluetoothRelay(bool value) async {
     if (value && (!guidelinesAccepted || guidelinesDeclined)) {
-      bluetoothLink.status = 'Accept the safety guidelines before turning on Bluetooth relay.';
+      bluetoothLink.status =
+          'Accept the safety guidelines before turning on Bluetooth relay.';
       relay.refreshStatus();
       return;
     }
     if (value && !await bluetoothLink.hasPermission()) {
       final granted = await bluetoothLink.requestPermission();
       if (!granted) {
-        bluetoothLink.status = 'Bluetooth permission was not allowed, so Bluetooth relay stays off.';
+        bluetoothLink.status =
+            'Bluetooth permission was not allowed, so Bluetooth relay stays off.';
         relay.refreshStatus();
         return;
       }
@@ -163,7 +175,8 @@ class CabinSession {
       await relay.restartRequestLink();
     }
     if (value && !policy.allows(Transport.bleGatt)) {
-      bluetoothLink.status = 'Bluetooth relay is waiting. Bluetooth is denied by radio policy, for example when crew permission is off or the region does not allow it.';
+      bluetoothLink.status =
+          'Bluetooth relay is waiting. Bluetooth is denied by radio policy, for example when crew permission is off or the region does not allow it.';
     }
     relay.refreshStatus();
   }
@@ -238,7 +251,9 @@ class CabinSession {
   RelayRoom? joinRelayRoom(String name, String code, {String kind = 'group'}) {
     final cleanName = name.trim();
     if (cleanName.isEmpty) {
-      relay.status = kind == 'direct' ? 'Enter a name for the individual conversation.' : 'Enter a room name.';
+      relay.status = kind == 'direct'
+          ? 'Enter a name for the individual conversation.'
+          : 'Enter a room name.';
       return null;
     }
     if (kind != 'direct' && kind != 'group') {
@@ -246,7 +261,8 @@ class CabinSession {
       return null;
     }
     if (!guidelinesAccepted) {
-      relay.status = 'Accept the safety guidelines before joining a conversation.';
+      relay.status =
+          'Accept the safety guidelines before joining a conversation.';
       safetyStatus = relay.status;
       return null;
     }
@@ -268,7 +284,8 @@ class CabinSession {
             code: normalizeRoomCode(code),
           );
           relay.rooms[index] = restored;
-          relay.status = 'Already joined ${room.name}. Its code is saved so it can be shown as a QR code.';
+          relay.status =
+              'Already joined ${room.name}. Its code is saved so it can be shown as a QR code.';
           _persistRelay();
           return restored;
         }
@@ -303,9 +320,11 @@ class CabinSession {
   ///
   /// The same flight number, date, and code open the same group on every device.
   /// Joining turns on the chat settings for local Wi-Fi, as accepting a scanned QR code does.
-  Future<RelayRoom?> joinFlightGroup(String flightNumber, String flightDate, String code) async {
+  Future<RelayRoom?> joinFlightGroup(
+      String flightNumber, String flightDate, String code) async {
     if (!guidelinesAccepted || guidelinesDeclined) {
-      relay.status = 'Accept the safety guidelines before joining a flight group chat.';
+      relay.status =
+          'Accept the safety guidelines before joining a flight group chat.';
       safetyStatus = relay.status;
       return null;
     }
@@ -316,11 +335,13 @@ class CabinSession {
     }
     final date = parseFlightDate(flightDate);
     if (date == null) {
-      relay.status = 'Enter the flight date as YYYY-MM-DD, for example 2026-12-22.';
+      relay.status =
+          'Enter the flight date as YYYY-MM-DD, for example 2026-12-22.';
       return null;
     }
     final name = flightGroupName(flightNumber, date);
-    final alreadyJoined = relay.rooms.any((room) => room.name == name && room.code == normalizeRoomCode(code));
+    final alreadyJoined = relay.rooms.any(
+        (room) => room.name == name && room.code == normalizeRoomCode(code));
     final room = joinRelayRoom(name, code, kind: 'group');
     if (room == null) {
       return null;
@@ -330,7 +351,8 @@ class CabinSession {
         ? 'Already joined $name. Chat settings for local Wi-Fi are on.'
         : 'Joined $name. Share its room code or QR code only with passengers on this flight who should join. Chat settings for local Wi-Fi are on.';
     if (!policy.allows(Transport.wifiLocal)) {
-      relay.status = '${relay.status} Chat over local Wi-Fi is still denied by the radio policy, for example when crew permission is off or the region does not allow it.';
+      relay.status =
+          '${relay.status} Chat over local Wi-Fi is still denied by the radio policy, for example when crew permission is off or the region does not allow it.';
     }
     _persistRelay();
     return room;
@@ -348,7 +370,8 @@ class CabinSession {
       return;
     }
     final frame = delivery.frame;
-    if (chat.messages.any((message) => message.id == 'relay-${frame.messageHex}')) {
+    if (chat.messages
+        .any((message) => message.id == 'relay-${frame.messageHex}')) {
       return;
     }
     final card = parseProfileCard(frame.text);
@@ -360,7 +383,9 @@ class CabinSession {
       roomId: delivery.room.roomHex,
       publicKey: frame.publicKeyHex,
       signature: frame.signatureHex,
-      signedBytes: frame.publicKey == null ? '' : hexOf(frame.signedBytes(frame.publicKey!)),
+      signedBytes: frame.publicKey == null
+          ? ''
+          : hexOf(frame.signedBytes(frame.publicKey!)),
       signedText: frame.text,
       relayMessageId: frame.messageHex,
       signatureVerified: frame.signature != null,
@@ -369,21 +394,28 @@ class CabinSession {
     final chatBlocked = blockedChats.contains(chat.id);
     chat.messages.add(ChatMessage(
       id: messageId,
-      text: card != null || frame.senderName.isEmpty ? frame.text : '${frame.senderName}: ${frame.text}',
+      text: card != null || frame.senderName.isEmpty
+          ? frame.text
+          : '${frame.senderName}: ${frame.text}',
       direction: 'incoming',
       time: frame.sentAt,
       status: 'received',
       forwardedFrom: null,
     ));
     if (card != null) {
-      profileSenders[messageId] = '${delivery.room.roomHex}:${hexOf(frame.senderId)}';
+      profileSenders[messageId] =
+          '${delivery.room.roomHex}:${hexOf(frame.senderId)}';
       _persistProfiles();
     }
-    if (frame.senderName.isNotEmpty && !chat.members.contains(frame.senderName)) {
+    if (frame.senderName.isNotEmpty &&
+        !chat.members.contains(frame.senderName)) {
       chat.members.add(frame.senderName);
     }
     chat.updated = DateTime.now().toUtc();
-    if (chats.openChatId != chat.id && !chat.muted && !senderMuted && !chatBlocked) {
+    if (chats.openChatId != chat.id &&
+        !chat.muted &&
+        !senderMuted &&
+        !chatBlocked) {
       chat.unread += 1;
     }
     if (!chatBlocked) {
@@ -391,7 +423,10 @@ class CabinSession {
     }
     _persistChats();
     _persistSafety();
-    if (!chat.muted && !senderMuted && !chatBlocked && chats.openChatId != chat.id) {
+    if (!chat.muted &&
+        !senderMuted &&
+        !chatBlocked &&
+        chats.openChatId != chat.id) {
       _notifyIncoming(chat, frame.senderName, frame.text, messageId);
     } else if (chats.openChatId == chat.id) {
       messageNotifications.cancel(_notificationId(chat.id));
@@ -422,7 +457,8 @@ class CabinSession {
       notifications.notificationsEnabled = restored.notificationsEnabled;
       notifications.sound = restored.sound;
       notifications.showPreview = restored.showPreview;
-      bluetoothRelayEnabled = saved is Map && saved['bluetoothRelayEnabled'] == true;
+      bluetoothRelayEnabled =
+          saved is Map && saved['bluetoothRelayEnabled'] == true;
       bluetoothLink.wanted = bluetoothRelayEnabled;
       if (bluetoothRelayEnabled) {
         policy.confirmCarrier(Transport.bleGatt, true);
@@ -435,7 +471,8 @@ class CabinSession {
 
   int _notificationId(String chatId) => chatId.hashCode & 0x7fffffff;
 
-  Future<void> _notifyIncoming(ChatThread chat, String senderName, String text, String messageId) async {
+  Future<void> _notifyIncoming(
+      ChatThread chat, String senderName, String text, String messageId) async {
     if (!notifications.notificationsEnabled) {
       return;
     }
@@ -455,7 +492,6 @@ class CabinSession {
     }
   }
 
-
   final RadioPolicy policy;
   final BelowTracker below;
   String flightPlanStatus = 'No flight plan set.';
@@ -466,7 +502,8 @@ class CabinSession {
   final Map<String, String> queueState = <String, String>{};
   Transport selectedTransport = Transport.bleGatt;
   String flightStatus = 'Enter origin and destination to estimate position.';
-  String exportStatus = 'Position export stays on this device and needs consent.';
+  String exportStatus =
+      'Position export stays on this device and needs consent.';
   bool exportConsent = false;
   final List<ObservedSample> observedSamples = <ObservedSample>[];
   String observedStatus = 'No observed position recorded.';
@@ -477,14 +514,16 @@ class CabinSession {
   String installedPackId = '';
   String installedPackVersion = '';
   final Map<String, Uint8List> installedAssets = <String, Uint8List>{};
-  String status = 'Drafts stay on this device. Radios are not enabled by AeroVerse.';
+  String status =
+      'Drafts stay on this device. Radios are not enabled by AeroVerse.';
   int? ageYears = 34;
   bool strangerDiscovery = false;
   NearbyRoom? nearby;
   PersistentRoom? persistent;
   String roomStatus = 'No nearby room.';
   String persistentStatus = 'No persistent room.';
-  String discoveryStatus = 'Discovery stays off until carrier confirmation and crew permission.';
+  String discoveryStatus =
+      'Discovery stays off until carrier confirmation and crew permission.';
 
   /// The transport name shown for the selection in Settings, used by message send status.
   String get selectedTransportStatusLabel {
@@ -538,6 +577,7 @@ class CabinSession {
     policy.selectRegion(next);
     status = regionLabel();
   }
+
   final ChatBook chats = ChatBook();
 
   bool guidelinesAccepted = false;
@@ -563,7 +603,8 @@ class CabinSession {
         'blockedSenders': blockedSenders,
         'mutedSenders': mutedSenders,
         'blockedChats': blockedChats.toList(),
-        'messageSenders': messageSenders.map((key, value) => MapEntry(key, value.toJson())),
+        'messageSenders':
+            messageSenders.map((key, value) => MapEntry(key, value.toJson())),
         'reports': safetyReports.map((report) => report.toJson()).toList(),
       });
     } catch (_) {
@@ -579,7 +620,8 @@ class CabinSession {
       }
       guidelinesAccepted = saved['guidelinesAccepted'] == true;
       final acceptedAt = saved['guidelinesAcceptedAt'];
-      guidelinesAcceptedAt = acceptedAt is String ? DateTime.tryParse(acceptedAt)?.toUtc() : null;
+      guidelinesAcceptedAt =
+          acceptedAt is String ? DateTime.tryParse(acceptedAt)?.toUtc() : null;
       void loadNames(Object? value, Map<String, String> target) {
         target.clear();
         if (value is Map) {
@@ -620,13 +662,15 @@ class CabinSession {
       }
     } catch (_) {
       guidelinesAccepted = false;
-      safetyStatus = 'Stored safety settings could not be opened. Accept the safety guidelines again.';
+      safetyStatus =
+          'Stored safety settings could not be opened. Accept the safety guidelines again.';
     }
   }
 
   void acceptGuidelines() {
     if (guidelinesDeclined) {
-      safetyStatus = 'You declined the safety guidelines. Close AeroVerse and open it again to accept them.';
+      safetyStatus =
+          'You declined the safety guidelines. Close AeroVerse and open it again to accept them.';
       return;
     }
     guidelinesAccepted = true;
@@ -643,7 +687,8 @@ class CabinSession {
     relay.setEnabled(false);
     relay.stopRequestListener();
     bluetoothLink.stop();
-    safetyStatus = 'You declined the safety guidelines. Nothing in AeroVerse is available until you close it, open it again, and accept them.';
+    safetyStatus =
+        'You declined the safety guidelines. Nothing in AeroVerse is available until you close it, open it again, and accept them.';
     _persistSafety();
   }
 
@@ -653,7 +698,8 @@ class CabinSession {
     relay.setEnabled(false);
     relay.stopRequestListener();
     bluetoothLink.stop();
-    safetyStatus = 'Safety guidelines acceptance withdrawn. Relay is off and relay messages stay on this device.';
+    safetyStatus =
+        'Safety guidelines acceptance withdrawn. Relay is off and relay messages stay on this device.';
     _persistSafety();
   }
 
@@ -676,16 +722,21 @@ class CabinSession {
       safetyStatus = 'You cannot block this device.';
       return;
     }
-    blockedSenders[senderId] = name.isEmpty ? 'Sender ${senderId.substring(0, senderId.length < 8 ? senderId.length : 8)}' : name;
+    blockedSenders[senderId] = name.isEmpty
+        ? 'Sender ${senderId.substring(0, senderId.length < 8 ? senderId.length : 8)}'
+        : name;
     mutedSenders.remove(senderId);
     relay.dropStoredFrom(senderId);
-    safetyStatus = 'Blocked ${blockedSenders[senderId]}. Their messages are hidden and this device does not forward them.';
+    safetyStatus =
+        'Blocked ${blockedSenders[senderId]}. Their messages are hidden and this device does not forward them.';
     _persistSafety();
   }
 
   void unblockSender(String senderId) {
     final name = blockedSenders.remove(senderId);
-    safetyStatus = name == null ? 'Sender was not blocked.' : 'Unblocked $name. New messages from this sender can appear again.';
+    safetyStatus = name == null
+        ? 'Sender was not blocked.'
+        : 'Unblocked $name. New messages from this sender can appear again.';
     _persistSafety();
   }
 
@@ -695,11 +746,15 @@ class CabinSession {
       return;
     }
     if (muted) {
-      mutedSenders[senderId] = name.isEmpty ? 'Sender ${senderId.substring(0, senderId.length < 8 ? senderId.length : 8)}' : name;
-      safetyStatus = 'Muted ${mutedSenders[senderId]}. Their messages stay visible and do not add to unread counts.';
+      mutedSenders[senderId] = name.isEmpty
+          ? 'Sender ${senderId.substring(0, senderId.length < 8 ? senderId.length : 8)}'
+          : name;
+      safetyStatus =
+          'Muted ${mutedSenders[senderId]}. Their messages stay visible and do not add to unread counts.';
     } else {
       final previous = mutedSenders.remove(senderId);
-      safetyStatus = previous == null ? 'Sender was not muted.' : 'Unmuted $previous.';
+      safetyStatus =
+          previous == null ? 'Sender was not muted.' : 'Unmuted $previous.';
     }
     _persistSafety();
   }
@@ -716,7 +771,8 @@ class CabinSession {
       if (room != null) {
         relay.dropStoredForRoom(room.roomHex);
       }
-      safetyStatus = 'Blocked ${chat.title}. Messages cannot be sent in this conversation, new messages do not add to unread counts, and this device does not forward its relay messages.';
+      safetyStatus =
+          'Blocked ${chat.title}. Messages cannot be sent in this conversation, new messages do not add to unread counts, and this device does not forward its relay messages.';
     } else {
       blockedChats.remove(chatId);
       safetyStatus = 'Unblocked ${chat.title}.';
@@ -733,7 +789,8 @@ class CabinSession {
       return 'Accept the safety guidelines before sending in a relay conversation. Message retained.';
     }
     final now = DateTime.now();
-    _recentSends.removeWhere((time) => now.difference(time) > const Duration(minutes: 1));
+    _recentSends.removeWhere(
+        (time) => now.difference(time) > const Duration(minutes: 1));
     if (_recentSends.length >= maxMessagesPerMinute) {
       return 'Too many messages in one minute. Message retained. Wait before sending again.';
     }
@@ -764,14 +821,17 @@ class CabinSession {
     final sender = messageSenders[messageId];
     final index = chat.messages.indexOf(message);
     final start = index - 2 < 0 ? 0 : index - 2;
-    final end = index + 3 > chat.messages.length ? chat.messages.length : index + 3;
+    final end =
+        index + 3 > chat.messages.length ? chat.messages.length : index + 3;
     final context = <String>[];
     for (var i = start; i < end; i++) {
       final item = chat.messages[i];
       if (item.id == messageId) {
         continue;
       }
-      final who = item.direction == 'outgoing' ? 'You' : (messageSenders[item.id]?.senderName ?? 'Received');
+      final who = item.direction == 'outgoing'
+          ? 'You'
+          : (messageSenders[item.id]?.senderName ?? 'Received');
       final text = item.deleted ? 'This message was deleted' : item.text;
       context.add('${item.time.toUtc().toIso8601String()} $who: $text');
     }
@@ -787,7 +847,9 @@ class CabinSession {
     }
     final now = DateTime.now().toUtc();
     final report = SafetyReport(
-      id: sha256Hex(utf8.encode('$chatId|$messageId|${now.microsecondsSinceEpoch}')).substring(0, 16),
+      id: sha256Hex(
+              utf8.encode('$chatId|$messageId|${now.microsecondsSinceEpoch}'))
+          .substring(0, 16),
       createdAt: now,
       reason: reason,
       details: details.trim(),
@@ -796,9 +858,15 @@ class CabinSession {
       chatKind: chat.kind,
       roomId: room?.roomHex ?? sender?.roomId ?? '',
       messageId: messageId,
-      relayMessageId: messageId.startsWith('relay-') ? messageId.substring(6) : (relay.outgoing[messageId] ?? ''),
-      senderId: message.direction == 'outgoing' ? (senderId.isEmpty ? relay.localHex : senderId) : senderId,
-      senderName: message.direction == 'outgoing' ? relay.displayName : (sender?.senderName ?? ''),
+      relayMessageId: messageId.startsWith('relay-')
+          ? messageId.substring(6)
+          : (relay.outgoing[messageId] ?? ''),
+      senderId: message.direction == 'outgoing'
+          ? (senderId.isEmpty ? relay.localHex : senderId)
+          : senderId,
+      senderName: message.direction == 'outgoing'
+          ? relay.displayName
+          : (sender?.senderName ?? ''),
       messageTime: message.time,
       messageText: message.deleted ? 'This message was deleted' : message.text,
       context: context,
@@ -810,7 +878,8 @@ class CabinSession {
       signatureVerified: sender?.signatureVerified ?? false,
     );
     safetyReports.add(report);
-    safetyStatus = 'Report saved on this device. Export it to give it to the cabin crew or the authorities.';
+    safetyStatus =
+        'Report saved on this device. Export it to give it to the cabin crew or the authorities.';
     _persistSafety();
     return report;
   }
@@ -837,10 +906,13 @@ class CabinSession {
     if (dir != null) {
       try {
         dir.createSync(recursive: true);
-        File('${dir.path}${Platform.pathSeparator}safety-report-${report.id}.txt').writeAsStringSync(text, flush: true);
-        safetyStatus = 'Report exported to safety-report-${report.id}.txt on this device.';
+        File('${dir.path}${Platform.pathSeparator}safety-report-${report.id}.txt')
+            .writeAsStringSync(text, flush: true);
+        safetyStatus =
+            'Report exported to safety-report-${report.id}.txt on this device.';
       } catch (_) {
-        safetyStatus = 'Report file could not be written. You can copy the report text instead.';
+        safetyStatus =
+            'Report file could not be written. You can copy the report text instead.';
       }
     } else {
       safetyStatus = 'Report text is ready to copy.';
@@ -861,7 +933,8 @@ class CabinSession {
         _relayStore?.delete('photo.avs');
         return;
       }
-      _relayStore?.write('photo.avs', 'photo', <String, Object?>{'jpeg': base64Encode(profilePhoto!)});
+      _relayStore?.write('photo.avs', 'photo',
+          <String, Object?>{'jpeg': base64Encode(profilePhoto!)});
     } catch (_) {
       profileStatus = 'Profile photo could not be saved on this device.';
     }
@@ -890,7 +963,8 @@ class CabinSession {
     profilePhoto = Uint8List.fromList(jpeg);
     _persistProfilePhoto();
     if (profileStatus != 'Profile photo could not be saved on this device.') {
-      profileStatus = 'Profile photo saved on this device. It is not included in shared cards.';
+      profileStatus =
+          'Profile photo saved on this device. It is not included in shared cards.';
     }
     return profileStatus.startsWith('Profile photo saved');
   }
@@ -959,7 +1033,8 @@ class CabinSession {
     profilePhoto = null;
     personalInvite = null;
     _persistProfilePhoto();
-    profileStatus = 'Profile, profile photo, and personal QR code cleared on this device.';
+    profileStatus =
+        'Profile, profile photo, and personal QR code cleared on this device.';
     _persistProfiles();
   }
 
@@ -994,7 +1069,8 @@ class CabinSession {
         ? 'Card kept in ${room.name}. ${chats.status}'
         : 'Card added to ${room.name}. ${relay.enabled ? relay.status : 'Relay is off, so the card stays on this device until it is sent.'}';
     if (personalInvite != null && !includedQr) {
-      profileStatus = '$profileStatus The personal QR code was left out because the card is too long to share. Shorten the bio or other details to include it.';
+      profileStatus =
+          '$profileStatus The personal QR code was left out because the card is too long to share. Shorten the bio or other details to include it.';
     }
     return message;
   }
@@ -1005,19 +1081,24 @@ class CabinSession {
   /// Creates the personal invitation if needed and joins its individual conversation on this device.
   Future<QrInvite?> preparePersonalQr({bool renew = false}) async {
     if (profile.name.trim().isEmpty) {
-      profileStatus = 'Save your profile with a name before showing your personal QR code.';
+      profileStatus =
+          'Save your profile with a name before showing your personal QR code.';
       return null;
     }
     if (!guidelinesAccepted) {
-      profileStatus = 'Accept the safety guidelines before creating a personal QR code for an individual conversation.';
+      profileStatus =
+          'Accept the safety guidelines before creating a personal QR code for an individual conversation.';
       safetyStatus = profileStatus;
       return null;
     }
     final signer = await relay.ensureSigner();
     final previous = personalInvite;
-    if (previous == null || renew || previous.publicKey != signer.publicKeyHex) {
+    if (previous == null ||
+        renew ||
+        previous.publicKey != signer.publicKeyHex) {
       final name = profile.name.trim();
-      final conversation = 'Chat with ${name.length > 40 ? name.substring(0, 40) : name}';
+      final conversation =
+          'Chat with ${name.length > 40 ? name.substring(0, 40) : name}';
       personalInvite = QrInvite(
         personal: true,
         roomName: conversation,
@@ -1027,14 +1108,17 @@ class CabinSession {
         publicKey: signer.publicKeyHex,
       );
       if (renew && previous != null) {
-        profileStatus = 'New personal QR code created. It opens a new individual conversation. The earlier code still opens the earlier conversation while you remain in it.';
+        profileStatus =
+            'New personal QR code created. It opens a new individual conversation. The earlier code still opens the earlier conversation while you remain in it.';
       } else {
-        profileStatus = 'Personal QR code is ready. Anyone who scans it can ask to start an individual conversation with you.';
+        profileStatus =
+            'Personal QR code is ready. Anyone who scans it can ask to start an individual conversation with you.';
       }
       _persistProfiles();
     }
     final invite = personalInvite!;
-    final joined = relay.rooms.any((room) => room.name == invite.roomName && room.code == invite.code);
+    final joined = relay.rooms.any(
+        (room) => room.name == invite.roomName && room.code == invite.code);
     if (!joined) {
       final room = joinRelayRoom(invite.roomName, invite.code, kind: 'direct');
       if (room == null) {
@@ -1048,15 +1132,21 @@ class CabinSession {
   /// Joins the conversation carried by a scanned AeroVerse QR code after the user accepts it.
   /// Chat settings are turned on, and a chat request is sent so the other person can accept or decline.
   Future<RelayRoom?> joinFromQr(QrInvite invite) async {
-    if (invite.personal && invite.publicKey == relay.signingPublicKeyHex && relay.signingPublicKeyHex.isNotEmpty) {
-      relay.status = 'This is your own personal QR code. It was not used to start a conversation.';
+    if (invite.personal &&
+        invite.publicKey == relay.signingPublicKeyHex &&
+        relay.signingPublicKeyHex.isNotEmpty) {
+      relay.status =
+          'This is your own personal QR code. It was not used to start a conversation.';
       return null;
     }
-    final room = joinRelayRoom(invite.roomName, invite.code, kind: invite.personal ? 'direct' : invite.kind);
+    final room = joinRelayRoom(invite.roomName, invite.code,
+        kind: invite.personal ? 'direct' : invite.kind);
     if (room == null) {
       return null;
     }
-    if (invite.personal && invite.senderId.isNotEmpty && relay.isDirectRoom(room.roomHex)) {
+    if (invite.personal &&
+        invite.senderId.isNotEmpty &&
+        relay.isDirectRoom(room.roomHex)) {
       relay.expectedPeers[room.roomHex] = invite.senderId;
       if (!relay.approvedPeers.containsKey(room.roomHex)) {
         await relay.approvePeer(room.roomHex, invite.senderId);
@@ -1064,18 +1154,24 @@ class CabinSession {
     }
     await enableChatSettings();
     await relay.sendChatRequest(room);
-    relay.status = '${relay.chatRequestStatus} Chat settings for local Wi-Fi are on.';
+    relay.status =
+        '${relay.chatRequestStatus} Chat settings for local Wi-Fi are on.';
     if (!policy.allows(Transport.wifiLocal)) {
-      relay.status = '${relay.chatRequestStatus} Chat over local Wi-Fi is still denied by the radio policy, for example when crew permission is off or the region does not allow it.';
+      relay.status =
+          '${relay.chatRequestStatus} Chat over local Wi-Fi is still denied by the radio policy, for example when crew permission is off or the region does not allow it.';
     }
     _persistRelay();
     return room;
   }
 
   Future<void> acceptChatRequest(String roomHex, String senderId) async {
-    final room = relay.rooms.where((item) => item.roomHex == roomHex).firstOrNull;
+    final room =
+        relay.rooms.where((item) => item.roomHex == roomHex).firstOrNull;
     final peer = relay.pendingPeers[roomHex]?[senderId];
-    if (room == null || peer == null || !guidelinesAccepted || guidelinesDeclined) {
+    if (room == null ||
+        peer == null ||
+        !guidelinesAccepted ||
+        guidelinesDeclined) {
       return;
     }
     await enableChatSettings();
@@ -1083,23 +1179,32 @@ class CabinSession {
       await relay.approvePeer(roomHex, senderId);
     } else {
       relay.pendingPeers[roomHex]?.remove(senderId);
-      relay.acceptedGroupPeers.putIfAbsent(roomHex, () => <String>{}).add(senderId);
+      relay.acceptedGroupPeers
+          .putIfAbsent(roomHex, () => <String>{})
+          .add(senderId);
     }
     relay.declinedPeers[roomHex]?.remove(senderId);
     await relay.sendChatControl(room, 'accept', to: senderId);
-    relay.chatRequestStatus = 'Accepted ${peer.name} for ${room.name}. Chat settings for local Wi-Fi are on.';
+    relay.chatRequestStatus =
+        'Accepted ${peer.name} for ${room.name}. Chat settings for local Wi-Fi are on.';
     relay.status = relay.chatRequestStatus;
     if (!policy.allows(Transport.wifiLocal)) {
-      relay.status = 'Accepted ${peer.name} for ${room.name}. Chat over local Wi-Fi is still denied by the radio policy.';
+      relay.status =
+          'Accepted ${peer.name} for ${room.name}. Chat over local Wi-Fi is still denied by the radio policy.';
     }
-    await messageNotifications.cancel(('request|$roomHex|$senderId'.hashCode) & 0x7fffffff);
+    await messageNotifications
+        .cancel(('request|$roomHex|$senderId'.hashCode) & 0x7fffffff);
     _persistRelay();
   }
 
   Future<void> declineChatRequest(String roomHex, String senderId) async {
-    final room = relay.rooms.where((item) => item.roomHex == roomHex).firstOrNull;
+    final room =
+        relay.rooms.where((item) => item.roomHex == roomHex).firstOrNull;
     final peer = relay.pendingPeers[roomHex]?[senderId];
-    if (room == null || peer == null || !guidelinesAccepted || guidelinesDeclined) {
+    if (room == null ||
+        peer == null ||
+        !guidelinesAccepted ||
+        guidelinesDeclined) {
       return;
     }
     relay.rejectPeer(roomHex, senderId);
@@ -1108,7 +1213,8 @@ class CabinSession {
         ? 'Declined ${peer.name} for ${room.name}. The decline was sent on the local Wi-Fi link.'
         : 'Declined ${peer.name} for ${room.name}. The decline is saved and is sent when local Wi-Fi sending is allowed by radio policy.';
     relay.status = relay.chatRequestStatus;
-    await messageNotifications.cancel(('request|$roomHex|$senderId'.hashCode) & 0x7fffffff);
+    await messageNotifications
+        .cancel(('request|$roomHex|$senderId'.hashCode) & 0x7fffffff);
     _persistRelay();
   }
 
@@ -1152,7 +1258,8 @@ class CabinSession {
         if (card == null) {
           continue;
         }
-        final sender = profileSenders[message.id] ?? '${room.roomHex}:name:${card.name}';
+        final sender =
+            profileSenders[message.id] ?? '${room.roomHex}:name:${card.name}';
         final key = '${room.roomHex}|$sender';
         final existing = latest[key];
         if (existing == null || !message.time.isBefore(existing.time)) {
@@ -1162,7 +1269,8 @@ class CabinSession {
             chatId: chat.id,
             messageId: message.id,
             time: message.time,
-            personalQr: verifiedPersonalInvite(message.text, messageSenders[message.id]),
+            personalQr: verifiedPersonalInvite(
+                message.text, messageSenders[message.id]),
           );
         }
       }
@@ -1224,7 +1332,8 @@ class CabinSession {
     }
     blockedChats.remove(id);
     chats.chats.removeWhere((chat) => chat.id == id);
-    chats.status = chats.chats.length == before ? 'Chat was not found.' : 'Chat deleted.';
+    chats.status =
+        chats.chats.length == before ? 'Chat was not found.' : 'Chat deleted.';
     _persistChats();
   }
 
@@ -1282,10 +1391,16 @@ class CabinSession {
     }
     if (relay.roomForChat(chatId) != null) {
       if (!guidelinesAccepted) {
-        chats.status = 'Accept the safety guidelines before sending in a relay conversation. Message retained.';
+        chats.status =
+            'Accept the safety guidelines before sending in a relay conversation. Message retained.';
         return;
       }
-      final pending = chat.messages.where((message) => !message.deleted && message.direction == 'outgoing' && message.status == 'retained').toList();
+      final pending = chat.messages
+          .where((message) =>
+              !message.deleted &&
+              message.direction == 'outgoing' &&
+              message.status == 'retained')
+          .toList();
       if (pending.isEmpty) {
         chats.status = 'No retained messages to retry.';
       } else if (!relay.canTransmit) {
@@ -1334,7 +1449,8 @@ class CabinSession {
           ? 'Nearby room is closed. Message retained.'
           : 'Send frozen. Message retained.';
     } else {
-      chats.status = 'Authorized for local send. Radio was not enabled by the app.';
+      chats.status =
+          'Authorized for local send. Radio was not enabled by the app.';
     }
     _persistChats();
   }
@@ -1365,7 +1481,8 @@ class CabinSession {
     chats.replyMessageId = null;
   }
 
-  ChatMessage? sendChatMessage(String chatId, String text, {String? attachmentName}) {
+  ChatMessage? sendChatMessage(String chatId, String text,
+      {String? attachmentName}) {
     final chat = chats.byId(chatId);
     final body = text.trim();
     if (chat == null) {
@@ -1402,7 +1519,8 @@ class CabinSession {
       chats.status = 'Send frozen. Message retained.';
     } else {
       status = 'authorized';
-      chats.status = 'Authorized for local send. Radio was not enabled by the app.';
+      chats.status =
+          'Authorized for local send. Radio was not enabled by the app.';
     }
     final message = ChatMessage(
       id: _chatId(),
@@ -1457,7 +1575,8 @@ class CabinSession {
     _persistRelay();
   }
 
-  Future<void> _recordOutgoingSignature(RelayRoom room, String messageId, String relayId) async {
+  Future<void> _recordOutgoingSignature(
+      RelayRoom room, String messageId, String relayId) async {
     final bytes = relay.storedBytes(relayId);
     if (bytes == null) {
       return;
@@ -1472,7 +1591,9 @@ class CabinSession {
       roomId: room.roomHex,
       publicKey: frame.publicKeyHex,
       signature: frame.signatureHex,
-      signedBytes: frame.publicKey == null ? '' : hexOf(frame.signedBytes(frame.publicKey!)),
+      signedBytes: frame.publicKey == null
+          ? ''
+          : hexOf(frame.signedBytes(frame.publicKey!)),
       signedText: frame.text,
       relayMessageId: frame.messageHex,
       signatureVerified: true,
@@ -1480,13 +1601,15 @@ class CabinSession {
     _persistSafety();
   }
 
-  Future<void> _retryRelayMessages(RelayRoom room, List<ChatMessage> pending) async {
+  Future<void> _retryRelayMessages(
+      RelayRoom room, List<ChatMessage> pending) async {
     var sent = 0;
     var kept = 0;
     var limited = false;
     for (final message in pending) {
       final now = DateTime.now();
-      _recentSends.removeWhere((time) => now.difference(time) > const Duration(minutes: 1));
+      _recentSends.removeWhere(
+          (time) => now.difference(time) > const Duration(minutes: 1));
       if (_recentSends.length >= maxMessagesPerMinute) {
         limited = true;
         kept += 1;
@@ -1545,7 +1668,8 @@ class CabinSession {
     }
     if (flag == 'starred') {
       message.starred = !message.starred;
-      chats.status = message.starred ? 'Message starred.' : 'Message unstarred.';
+      chats.status =
+          message.starred ? 'Message starred.' : 'Message unstarred.';
     } else if (flag == 'pinned') {
       message.pinned = !message.pinned;
       chats.status = message.pinned ? 'Message pinned.' : 'Message unpinned.';
@@ -1568,7 +1692,8 @@ class CabinSession {
       return;
     }
     message.reaction = message.reaction == reaction ? null : reaction;
-    chats.status = message.reaction == null ? 'Reaction removed.' : 'Reaction saved.';
+    chats.status =
+        message.reaction == null ? 'Reaction removed.' : 'Reaction saved.';
     _persistChats();
   }
 
@@ -1576,7 +1701,10 @@ class CabinSession {
     final chat = chats.byId(chatId);
     final message = chat == null ? null : chats.messageById(chat, messageId);
     final body = text.trim();
-    if (chat == null || message == null || message.deleted || message.direction != 'outgoing') {
+    if (chat == null ||
+        message == null ||
+        message.deleted ||
+        message.direction != 'outgoing') {
       chats.status = 'Message cannot be edited.';
       return;
     }
@@ -1687,7 +1815,9 @@ class CabinSession {
     }
     chat.autoDeleteDays = days;
     chats.applyAutoDelete(DateTime.now().toUtc());
-    chats.status = days == 0 ? 'Auto-delete is off.' : 'Messages older than 1 day are removed on this device.';
+    chats.status = days == 0
+        ? 'Auto-delete is off.'
+        : 'Messages older than 1 day are removed on this device.';
     _persistChats();
   }
 
@@ -1724,7 +1854,8 @@ class CabinSession {
   /// Attaches a text file the user chose in the system file picker.
   void attachPickedFile(String chatId, String name, Uint8List bytes) {
     if (bytes.isEmpty || bytes.length > 64 * 1024) {
-      chats.status = 'Attachment file was rejected. Choose a text file up to 64 KB.';
+      chats.status =
+          'Attachment file was rejected. Choose a text file up to 64 KB.';
       return;
     }
     String text;
@@ -1739,7 +1870,8 @@ class CabinSession {
       return;
     }
     final safeName = name.replaceAll(RegExp(r'[\r\n]'), ' ').trim();
-    sendChatMessage(chatId, text, attachmentName: safeName.isEmpty ? 'selected file' : safeName);
+    sendChatMessage(chatId, text,
+        attachmentName: safeName.isEmpty ? 'selected file' : safeName);
   }
 
   void sharePositionToChat(String chatId, String origin, String destination) {
@@ -1748,7 +1880,9 @@ class CabinSession {
       return;
     }
     final estimate = estimateLeg(origin, destination, 0.5);
-    if (estimate.source != 'estimated' || estimate.latitude == null || estimate.longitude == null) {
+    if (estimate.source != 'estimated' ||
+        estimate.latitude == null ||
+        estimate.longitude == null) {
       chats.status = 'Position unknown. Nothing was shared.';
       return;
     }
@@ -1782,11 +1916,14 @@ class CabinSession {
       if (message.deleted) {
         continue;
       }
-      final day = '${message.time.year}-${message.time.month.toString().padLeft(2, '0')}-${message.time.day.toString().padLeft(2, '0')}';
-      final time = '${message.time.hour.toString().padLeft(2, '0')}:${message.time.minute.toString().padLeft(2, '0')}';
+      final day =
+          '${message.time.year}-${message.time.month.toString().padLeft(2, '0')}-${message.time.day.toString().padLeft(2, '0')}';
+      final time =
+          '${message.time.hour.toString().padLeft(2, '0')}:${message.time.minute.toString().padLeft(2, '0')}';
       final direction = message.direction == 'outgoing' ? 'You' : 'Received';
       final card = parseProfileCard(message.text);
-      buffer.writeln('[$day $time] $direction: ${card == null ? message.text : card.readableCard().replaceAll('\n', '; ')}');
+      buffer.writeln(
+          '[$day $time] $direction: ${card == null ? message.text : card.readableCard().replaceAll('\n', '; ')}');
       if (message.replyPreview != null) {
         buffer.writeln('  (reply to: ${message.replyPreview})');
       }
@@ -1814,13 +1951,18 @@ class CabinSession {
     final buffer = StringBuffer()
       ..writeln('AeroVerse data export')
       ..writeln('Exported (UTC): ${DateTime.now().toUtc().toIso8601String()}')
-      ..writeln('Uninstalling AeroVerse removes the chats and reports stored inside the app.')
-      ..writeln('This file stays in the location you chose after the app is uninstalled, unless you delete the file.')
-      ..writeln('Updating AeroVerse without uninstalling it keeps the data stored inside the app.')
-      ..writeln('Attachment contents and profile photos are not included. Attachment names are included.')
+      ..writeln(
+          'Uninstalling AeroVerse removes the chats and reports stored inside the app.')
+      ..writeln(
+          'This file stays in the location you chose after the app is uninstalled, unless you delete the file.')
+      ..writeln(
+          'Updating AeroVerse without uninstalling it keeps the data stored inside the app.')
+      ..writeln(
+          'Attachment contents and profile photos are not included. Attachment names are included.')
       ..writeln('Deleted messages are listed without their text.')
       ..writeln('The store key and the relay signing key are not included.')
-      ..writeln('Sender device ids link messages signed by the same key. They do not prove who used a device.')
+      ..writeln(
+          'Sender device ids link messages signed by the same key. They do not prove who used a device.')
       ..writeln();
 
     buffer.writeln('Conversations: ${chats.chats.length}');
@@ -1851,7 +1993,8 @@ class CabinSession {
       for (final message in chat.messages) {
         final direction = message.direction == 'outgoing' ? 'You' : 'Received';
         if (message.deleted) {
-          buffer.writeln('[${message.time.toUtc().toIso8601String()}] $direction: (deleted message)');
+          buffer.writeln(
+              '[${message.time.toUtc().toIso8601String()}] $direction: (deleted message)');
           continue;
         }
         final card = parseProfileCard(message.text);
@@ -1879,12 +2022,18 @@ class CabinSession {
         if (sender != null) {
           buffer
             ..writeln('  Sender device id: ${sender.senderId}')
-            ..writeln('  Sender name shown: ${sender.senderName.isEmpty ? 'Not recorded' : sender.senderName}')
-            ..writeln('  Relay message id: ${sender.relayMessageId.isEmpty ? 'None' : sender.relayMessageId}')
-            ..writeln('  Sender signing public key (Ed25519): ${sender.publicKey.isEmpty ? 'Not recorded' : sender.publicKey}')
-            ..writeln('  Sender signature (Ed25519): ${sender.signature.isEmpty ? 'Not recorded' : sender.signature}')
-            ..writeln('  Signed content (hex): ${sender.signedBytes.isEmpty ? 'Not recorded' : sender.signedBytes}')
-            ..writeln('  Text as signed: ${sender.signedText.isEmpty ? 'Not recorded' : sender.signedText}')
+            ..writeln(
+                '  Sender name shown: ${sender.senderName.isEmpty ? 'Not recorded' : sender.senderName}')
+            ..writeln(
+                '  Relay message id: ${sender.relayMessageId.isEmpty ? 'None' : sender.relayMessageId}')
+            ..writeln(
+                '  Sender signing public key (Ed25519): ${sender.publicKey.isEmpty ? 'Not recorded' : sender.publicKey}')
+            ..writeln(
+                '  Sender signature (Ed25519): ${sender.signature.isEmpty ? 'Not recorded' : sender.signature}')
+            ..writeln(
+                '  Signed content (hex): ${sender.signedBytes.isEmpty ? 'Not recorded' : sender.signedBytes}')
+            ..writeln(
+                '  Text as signed: ${sender.signedText.isEmpty ? 'Not recorded' : sender.signedText}')
             ..writeln(
               '  Signature check on this device: ${sender.signature.isEmpty ? 'No signature recorded' : sender.signatureVerified ? 'Verified when the message was received or created' : 'Not verified'}',
             );
@@ -1922,7 +2071,8 @@ class CabinSession {
       return <ChatMessage>[];
     }
     return chat.messages
-        .where((message) => !message.deleted && message.text.toLowerCase().contains(needle))
+        .where((message) =>
+            !message.deleted && message.text.toLowerCase().contains(needle))
         .toList();
   }
 
@@ -1934,7 +2084,8 @@ class CabinSession {
     dir.createSync(recursive: true);
     final payload = utf8.encode(jsonEncode(chats.toJson()));
     final nonce = _nonce();
-    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('chats')), Uint8List.fromList(payload));
+    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('chats')),
+        Uint8List.fromList(payload));
     final file = File('${dir.path}${Platform.pathSeparator}chats.avs');
     final tmp = File('${file.path}.tmp');
     final out = BytesBuilder(copy: false);
@@ -2059,7 +2210,8 @@ class CabinSession {
       return;
     }
     nearby = NearbyRoom(randomIdentity());
-    roomStatus = 'Nearby room open. Epoch 0. Members 1. Send is local until radio policy allows.';
+    roomStatus =
+        'Nearby room open. Epoch 0. Members 1. Send is local until radio policy allows.';
     _persistRooms();
   }
 
@@ -2078,7 +2230,8 @@ class CabinSession {
       roomStatus = error;
       return;
     }
-    roomStatus = 'Participant added. Room is frozen until the local commit. Members ${room.members}.';
+    roomStatus =
+        'Participant added. Room is frozen until the local commit. Members ${room.members}.';
     _persistRooms();
   }
 
@@ -2093,7 +2246,8 @@ class CabinSession {
       roomStatus = error;
       return;
     }
-    roomStatus = 'Participant removal pending. Room is frozen until the local commit. Members ${room.members}.';
+    roomStatus =
+        'Participant removal pending. Room is frozen until the local commit. Members ${room.members}.';
     _persistRooms();
   }
 
@@ -2108,7 +2262,8 @@ class CabinSession {
       roomStatus = error;
       return;
     }
-    roomStatus = 'Local commit applied. Epoch ${room.epoch}. Members ${room.members}.';
+    roomStatus =
+        'Local commit applied. Epoch ${room.epoch}. Members ${room.members}.';
     _persistRooms();
   }
 
@@ -2140,11 +2295,13 @@ class CabinSession {
 
   void createPersistentRoom() {
     if (!policy.crewPermission) {
-      persistentStatus = 'Crew stop is active. Persistent room was not created.';
+      persistentStatus =
+          'Crew stop is active. Persistent room was not created.';
       return;
     }
     persistent = PersistentRoom();
-    persistentStatus = 'Persistent room open. Epoch 0. Drafts stay local until the epoch matches.';
+    persistentStatus =
+        'Persistent room open. Epoch 0. Drafts stay local until the epoch matches.';
     _persistRooms();
   }
 
@@ -2186,7 +2343,8 @@ class CabinSession {
       persistentStatus = 'Send denied. Draft retained.';
       return;
     }
-    persistentStatus = 'Persistent send authorized. Radio was not enabled by the app.';
+    persistentStatus =
+        'Persistent send authorized. Radio was not enabled by the app.';
   }
 
   void advancePersistentEpoch() {
@@ -2205,14 +2363,17 @@ class CabinSession {
   }
 
   void prepareDiscoveryToken() {
-    if (!policy.crewPermission || !policy.discoveryAllowed(ageYears: ageYears, stranger: true)) {
+    if (!policy.crewPermission ||
+        !policy.discoveryAllowed(ageYears: ageYears, stranger: true)) {
       discoveryStatus = 'Discovery stayed closed. No scan was started.';
       return;
     }
     final random = Random.secure();
-    final token = Uint8List.fromList(List<int>.generate(8, (_) => random.nextInt(256)));
+    final token =
+        Uint8List.fromList(List<int>.generate(8, (_) => random.nextInt(256)));
     final hex = token.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
-    discoveryStatus = 'Discovery token $hex. Identity is omitted. No scan was started.';
+    discoveryStatus =
+        'Discovery token $hex. Identity is omitted. No scan was started.';
   }
 
   void crewStop() {
@@ -2233,7 +2394,10 @@ class CabinSession {
     }
     for (final chat in chats.chats) {
       for (final message in chat.messages) {
-        if (!message.deleted && (message.status == 'authorized' || message.status == 'frozen' || message.status == 'saved')) {
+        if (!message.deleted &&
+            (message.status == 'authorized' ||
+                message.status == 'frozen' ||
+                message.status == 'saved')) {
           message.status = 'retained';
         }
       }
@@ -2250,7 +2414,9 @@ class CabinSession {
   void installSignedPack() {
     final payload = Uint8List.fromList(utf8.encode('map-bytes-complete'));
     final pack = OfflinePack(sampleManifest(payload));
-    if (!pack.verifySignature() || !pack.ingest('map.bin', payload) || !pack.isReady) {
+    if (!pack.verifySignature() ||
+        !pack.ingest('map.bin', payload) ||
+        !pack.isReady) {
       packStatus = lastValidPack == null
           ? 'Pack signature rejected. No pack installed.'
           : 'Pack signature rejected. Last valid pack remains.';
@@ -2259,7 +2425,8 @@ class CabinSession {
     _acceptPack('del-bom', '1', <String, Uint8List>{'map.bin': payload});
   }
 
-  void _acceptPack(String packId, String version, Map<String, Uint8List> assets) {
+  void _acceptPack(
+      String packId, String version, Map<String, Uint8List> assets) {
     installedAssets
       ..clear()
       ..addAll(assets);
@@ -2278,7 +2445,8 @@ class CabinSession {
     writePackAtomic(
       dir,
       'pack.meta',
-      Uint8List.fromList(utf8.encode('$packId\n$version\n${names.join('\n')}\n')),
+      Uint8List.fromList(
+          utf8.encode('$packId\n$version\n${names.join('\n')}\n')),
     );
   }
 
@@ -2405,7 +2573,11 @@ class CabinSession {
       return;
     }
     try {
-      final lines = meta.readAsStringSync().split('\n').where((line) => line.isNotEmpty).toList();
+      final lines = meta
+          .readAsStringSync()
+          .split('\n')
+          .where((line) => line.isNotEmpty)
+          .toList();
       if (lines.length < 3) {
         packStatus = 'Stored pack could not be opened.';
         return;
@@ -2442,7 +2614,9 @@ class CabinSession {
     final manifest = sampleManifest(payload, version: '2');
     manifest.signature = '00' * 32;
     final pack = OfflinePack(manifest);
-    final accepted = pack.verifySignature() && pack.ingest('map.bin', payload) && pack.isReady;
+    final accepted = pack.verifySignature() &&
+        pack.ingest('map.bin', payload) &&
+        pack.isReady;
     if (accepted) {
       lastValidPack = payload;
       packStatus = 'Pack ready: del-bom version 2';
@@ -2473,16 +2647,21 @@ class CabinSession {
       return;
     }
     final estimate = estimateLeg(origin, destination, 0.5);
-    if (estimate.source != 'estimated' || estimate.latitude == null || estimate.longitude == null) {
+    if (estimate.source != 'estimated' ||
+        estimate.latitude == null ||
+        estimate.longitude == null) {
       flightStatus = 'Position unknown.';
       return;
     }
     final lat = estimate.latitude!.toStringAsFixed(2);
     final lon = estimate.longitude!.toStringAsFixed(2);
-    flightStatus = 'Estimated position: $lat, $lon. This is a schedule estimate, not an observed fix.';
+    flightStatus =
+        'Estimated position: $lat, $lon. This is a schedule estimate, not an observed fix.';
   }
 
-  void recordObservedPosition(String latText, String lonText, String accuracyText, {DateTime? now}) {
+  void recordObservedPosition(
+      String latText, String lonText, String accuracyText,
+      {DateTime? now}) {
     final lat = double.tryParse(latText.trim());
     final lon = double.tryParse(lonText.trim());
     final accuracy = double.tryParse(accuracyText.trim());
@@ -2491,25 +2670,31 @@ class CabinSession {
       return;
     }
     if (!validCoord(lat, lon) || accuracy < 0) {
-      observedStatus = 'Observed position rejected. Coordinates are out of range.';
+      observedStatus =
+          'Observed position rejected. Coordinates are out of range.';
       return;
     }
-    final accepted = recordObserved(observedSamples, lat, lon, accuracy, now ?? DateTime.now().toUtc());
+    final accepted = recordObserved(
+        observedSamples, lat, lon, accuracy, now ?? DateTime.now().toUtc());
     if (!accepted) {
       observedStatus = 'Observed position rejected. The jump is not plausible.';
       return;
     }
     final speed = groundSpeedKmh(observedSamples);
-    final speedText = speed == null ? '' : ' Ground speed ${speed.toStringAsFixed(1)} km/h from observed samples.';
+    final speedText = speed == null
+        ? ''
+        : ' Ground speed ${speed.toStringAsFixed(1)} km/h from observed samples.';
     observedStatus =
         'Observed position: ${lat.toStringAsFixed(2)}, ${lon.toStringAsFixed(2)}. Source is the entered fix.$speedText';
     _persistSamples();
   }
 
-  Future<void> useDeviceLocation({Future<DeviceFixResult> Function()? reader}) async {
+  Future<void> useDeviceLocation(
+      {Future<DeviceFixResult> Function()? reader}) async {
     final result = await (reader ?? readDeviceFix)();
     if (result.status == 'denied') {
-      observedStatus = 'Location permission was not granted. No observed position was recorded.';
+      observedStatus =
+          'Location permission was not granted. No observed position was recorded.';
       return;
     }
     if (result.status != 'fix' ||
@@ -2517,17 +2702,22 @@ class CabinSession {
         result.longitude == null ||
         result.accuracyM == null ||
         result.timestamp == null) {
-      observedStatus = 'No device location fix is available. No observed position was recorded.';
+      observedStatus =
+          'No device location fix is available. No observed position was recorded.';
       return;
     }
-    if (!validCoord(result.latitude!, result.longitude!) || result.accuracyM! < 0) {
-      observedStatus = 'Observed position rejected. Coordinates are out of range.';
+    if (!validCoord(result.latitude!, result.longitude!) ||
+        result.accuracyM! < 0) {
+      observedStatus =
+          'Observed position rejected. Coordinates are out of range.';
       return;
     }
     final now = DateTime.now().toUtc();
-    final ageSeconds = now.difference(result.timestamp!).inMilliseconds / 1000.0;
+    final ageSeconds =
+        now.difference(result.timestamp!).inMilliseconds / 1000.0;
     if (ageSeconds < -30) {
-      observedStatus = 'Device location time is ahead of this device. No observed position was recorded.';
+      observedStatus =
+          'Device location time is ahead of this device. No observed position was recorded.';
       return;
     }
     final accepted = recordObserved(
@@ -2545,9 +2735,11 @@ class CabinSession {
     final lat = result.latitude!.toStringAsFixed(2);
     final lon = result.longitude!.toStringAsFixed(2);
     if (ageSeconds <= 30) {
-      observedStatus = 'Observed position: $lat, $lon. Source is the device fix.';
+      observedStatus =
+          'Observed position: $lat, $lon. Source is the device fix.';
     } else if (ageSeconds <= 120) {
-      observedStatus = 'Estimated position: $lat, $lon. This is not an observed fix.';
+      observedStatus =
+          'Estimated position: $lat, $lon. This is not an observed fix.';
     } else {
       observedStatus =
           'Device fix is older than 120 seconds. It is stored with its time and is not shown as observed.';
@@ -2556,15 +2748,23 @@ class CabinSession {
   }
 
   void showCurrentPosition(String origin, String destination, {DateTime? now}) {
-    final current = currentPosition(observedSamples, origin, destination, now ?? DateTime.now().toUtc());
-    if (current.source == 'observed' && current.latitude != null && current.longitude != null) {
-      final fromDevice = observedSamples.isNotEmpty && observedSamples.last.sourceKind == 'device';
-      final sourceText = fromDevice ? 'Source is the device fix.' : 'Source is the entered fix.';
+    final current = currentPosition(
+        observedSamples, origin, destination, now ?? DateTime.now().toUtc());
+    if (current.source == 'observed' &&
+        current.latitude != null &&
+        current.longitude != null) {
+      final fromDevice = observedSamples.isNotEmpty &&
+          observedSamples.last.sourceKind == 'device';
+      final sourceText = fromDevice
+          ? 'Source is the device fix.'
+          : 'Source is the entered fix.';
       observedStatus =
           'Observed position: ${current.latitude!.toStringAsFixed(2)}, ${current.longitude!.toStringAsFixed(2)}. $sourceText';
       return;
     }
-    if (current.source == 'estimated' && current.latitude != null && current.longitude != null) {
+    if (current.source == 'estimated' &&
+        current.latitude != null &&
+        current.longitude != null) {
       observedStatus =
           'Estimated position: ${current.latitude!.toStringAsFixed(2)}, ${current.longitude!.toStringAsFixed(2)}. This is not an observed fix.';
       return;
@@ -2579,7 +2779,8 @@ class CabinSession {
       exportStatus = 'Position export needs consent. Nothing was exported.';
       return;
     }
-    if (observedSamples.isEmpty && (origin.trim().isEmpty || destination.trim().isEmpty)) {
+    if (observedSamples.isEmpty &&
+        (origin.trim().isEmpty || destination.trim().isEmpty)) {
       exportStatus = 'Enter origin and destination to export position.';
       return;
     }
@@ -2589,15 +2790,19 @@ class CabinSession {
             latitude: estimateLeg(origin, destination, 0.5).latitude,
             longitude: estimateLeg(origin, destination, 0.5).longitude,
           )
-        : currentPosition(observedSamples, origin, destination, DateTime.now().toUtc());
-    if (current.latitude == null || current.longitude == null || current.source == 'unknown') {
+        : currentPosition(
+            observedSamples, origin, destination, DateTime.now().toUtc());
+    if (current.latitude == null ||
+        current.longitude == null ||
+        current.source == 'unknown') {
       exportStatus = 'Position unknown. Nothing was exported.';
       return;
     }
     final lat = current.latitude!.toStringAsFixed(2);
     final lon = current.longitude!.toStringAsFixed(2);
     final observed = current.source == 'observed';
-    final fromDevice = observedSamples.isNotEmpty && observedSamples.last.sourceKind == 'device';
+    final fromDevice = observedSamples.isNotEmpty &&
+        observedSamples.last.sourceKind == 'device';
     final observedNote = fromDevice ? 'device fix' : 'entered fix';
     final body = observed
         ? 'source=observed\nlatitude=$lat\nlongitude=$lon\nnote=$observedNote\n'
@@ -2607,7 +2812,8 @@ class CabinSession {
     final dir = storeDir;
     if (dir != null) {
       dir.createSync(recursive: true);
-      final target = File('${dir.path}${Platform.pathSeparator}position-export.txt');
+      final target =
+          File('${dir.path}${Platform.pathSeparator}position-export.txt');
       final tmp = File('${target.path}.tmp');
       tmp.writeAsStringSync(body, flush: true);
       if (target.existsSync()) {
@@ -2694,12 +2900,14 @@ class CabinSession {
 
   Uint8List _randomBytes(int length) {
     final random = Random.secure();
-    return Uint8List.fromList(List<int>.generate(length, (_) => random.nextInt(256)));
+    return Uint8List.fromList(
+        List<int>.generate(length, (_) => random.nextInt(256)));
   }
 
   Uint8List _nonce() {
     final random = Random.secure();
-    return Uint8List.fromList(List<int>.generate(12, (_) => random.nextInt(256)));
+    return Uint8List.fromList(
+        List<int>.generate(12, (_) => random.nextInt(256)));
   }
 
   /// Picks the places list. A valid places.csv in the installed signed pack
@@ -2709,7 +2917,10 @@ class CabinSession {
     if (packed != null) {
       try {
         final parsed = parsePlaces(utf8.decode(packed));
-        below.usePlaces(parsed, 'Places list from pack $installedPackId $installedPackVersion, ${parsed.length} places.');
+        _basePlaces = parsed;
+        _basePlacesSource =
+            'Places list from pack $installedPackId $installedPackVersion, ${parsed.length} places.';
+        _applyPlaces();
         return;
       } on PlacesException {
         // Fall through to the built-in list with a visible note.
@@ -2717,16 +2928,45 @@ class CabinSession {
         // Fall through to the built-in list with a visible note.
       }
       final parsed = parsePlaces(bundledText);
-      below.usePlaces(parsed, 'Pack places list rejected. Built-in list, ${parsed.length} places.');
+      _basePlaces = parsed;
+      _basePlacesSource =
+          'Pack places list rejected. Built-in list, ${parsed.length} places.';
+      _applyPlaces();
       return;
     }
     final parsed = parsePlaces(bundledText);
-    below.usePlaces(parsed, 'Built-in places list, ${parsed.length} places.');
+    _basePlaces = parsed;
+    _basePlacesSource = 'Built-in places list, ${parsed.length} places.';
+    _applyPlaces();
   }
 
-  void setFlightPlan(String origin, String destination, String takeoff, String minutes, {DateTime? nowLocal}) {
+  List<Place> _basePlaces = <Place>[];
+  String _basePlacesSource = '';
+  List<Place> _worldPlaces = <Place>[];
+
+  /// Adds the worldwide GeoNames places bundled with the app to the places list.
+  void loadWorldPlaces(List<Place> world) {
+    _worldPlaces = world;
+    _applyPlaces();
+  }
+
+  void _applyPlaces() {
+    if (_basePlaces.isEmpty && _worldPlaces.isEmpty) {
+      return;
+    }
+    final merged = mergePlaces(_basePlaces, _worldPlaces);
+    final source = _worldPlaces.isEmpty
+        ? _basePlacesSource
+        : '${_basePlacesSource.isEmpty ? 'Offline places.' : _basePlacesSource.replaceFirst(RegExp(r', \d+ places\.$'), '.')} With worldwide places from GeoNames: ${merged.length} places, offline.';
+    below.usePlaces(merged, source);
+  }
+
+  void setFlightPlan(
+      String origin, String destination, String takeoff, String minutes,
+      {DateTime? nowLocal}) {
     final before = below.plan;
-    flightPlanStatus = below.setPlan(origin, destination, takeoff, minutes, nowLocal ?? DateTime.now());
+    flightPlanStatus = below.setPlan(
+        origin, destination, takeoff, minutes, nowLocal ?? DateTime.now());
     if (!identical(before, below.plan)) {
       _persistFlightPlan();
     }
@@ -2752,9 +2992,11 @@ class CabinSession {
       return;
     }
     dir.createSync(recursive: true);
-    final payload = Uint8List.fromList(utf8.encode(jsonEncode(current.toJson())));
+    final payload =
+        Uint8List.fromList(utf8.encode(jsonEncode(current.toJson())));
     final nonce = _nonce();
-    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('flightplan')), payload);
+    final sealed = seal(
+        key, nonce, Uint8List.fromList(utf8.encode('flightplan')), payload);
     final file = File('${dir.path}${Platform.pathSeparator}flightplan.avs');
     final tmp = File('${file.path}.tmp');
     final out = BytesBuilder(copy: false);
@@ -2792,7 +3034,8 @@ class CabinSession {
         throw const FormatException('flight plan rejected');
       }
       below.plan = restored;
-      flightPlanStatus = 'Flight plan restored: ${restored.origin} to ${restored.destination}, ${restored.minutes} minutes.';
+      flightPlanStatus =
+          'Flight plan restored: ${restored.origin} to ${restored.destination}, ${restored.minutes} minutes.';
     } catch (_) {
       below.plan = null;
       flightPlanStatus = 'Stored flight plan could not be opened.';
@@ -2821,7 +3064,8 @@ class CabinSession {
       ),
     );
     final nonce = _nonce();
-    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('samples')), Uint8List.fromList(payload));
+    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('samples')),
+        Uint8List.fromList(payload));
     final file = File('${dir.path}${Platform.pathSeparator}samples.avs');
     final tmp = File('${file.path}.tmp');
     final out = BytesBuilder(copy: false);
@@ -2924,7 +3168,8 @@ class CabinSession {
       }),
     );
     final nonce = _nonce();
-    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('rooms')), Uint8List.fromList(payload));
+    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('rooms')),
+        Uint8List.fromList(payload));
     final file = File('${dir.path}${Platform.pathSeparator}rooms.avs');
     final tmp = File('${file.path}.tmp');
     final out = BytesBuilder(copy: false);
@@ -2977,14 +3222,18 @@ class CabinSession {
       final decoded = readPersistedRooms(key);
       final nearbyJson = decoded['nearby'];
       if (nearbyJson is Map) {
-        nearby = NearbyRoom.fromJson(nearbyJson.map((key, value) => MapEntry(key.toString(), value)));
+        nearby = NearbyRoom.fromJson(
+            nearbyJson.map((key, value) => MapEntry(key.toString(), value)));
         final room = nearby!;
         if (room.closed) {
-          roomStatus = 'Nearby room restored. Room is closed. Epoch ${room.epoch}. Members ${room.members}.';
+          roomStatus =
+              'Nearby room restored. Room is closed. Epoch ${room.epoch}. Members ${room.members}.';
         } else if (room.canSend) {
-          roomStatus = 'Nearby room restored. Epoch ${room.epoch}. Members ${room.members}.';
+          roomStatus =
+              'Nearby room restored. Epoch ${room.epoch}. Members ${room.members}.';
         } else {
-          roomStatus = 'Nearby room restored. Send is frozen. Epoch ${room.epoch}. Members ${room.members}.';
+          roomStatus =
+              'Nearby room restored. Send is frozen. Epoch ${room.epoch}. Members ${room.members}.';
         }
       }
       final persistentJson = decoded['persistent'];
@@ -3010,9 +3259,11 @@ class CabinSession {
       return;
     }
     dir.createSync(recursive: true);
-    final payload = utf8.encode(drafts.map((d) => base64Encode(utf8.encode(d.text))).join('\n'));
+    final payload = utf8.encode(
+        drafts.map((d) => base64Encode(utf8.encode(d.text))).join('\n'));
     final nonce = _nonce();
-    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('drafts')), Uint8List.fromList(payload));
+    final sealed = seal(key, nonce, Uint8List.fromList(utf8.encode('drafts')),
+        Uint8List.fromList(payload));
     final file = File('${dir.path}${Platform.pathSeparator}drafts.avs');
     final tmp = File('${file.path}.tmp');
     final out = BytesBuilder(copy: false);

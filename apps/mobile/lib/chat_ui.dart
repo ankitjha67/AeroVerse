@@ -1741,7 +1741,7 @@ class _AppDrawer extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Cabin companion - v0.1.3',
+                  'Cabin companion - v0.1.4',
                   style: TextStyle(fontSize: 13, color: AeroColors.textOnDark.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 8),

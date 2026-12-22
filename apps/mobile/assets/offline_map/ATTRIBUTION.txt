@@ -1,0 +1,15 @@
+Offline map data
+
+offline_map.bin.gz contains map geometry from Natural Earth 1:10m vector data, version 5.1.1.
+Natural Earth data is in the public domain.
+Made with Natural Earth. https://www.naturalearthdata.com/
+Terms: https://www.naturalearthdata.com/about/terms-of-use/
+
+world_places.tsv.gz contains populated places from GeoNames (cities5000, admin1CodesASCII, countryInfo).
+GeoNames data is licensed under the Creative Commons Attribution 4.0 License (CC BY 4.0).
+https://www.geonames.org/
+License: https://creativecommons.org/licenses/by/4.0/
+
+The files were converted by scripts/build_offline_map.py. Names and coordinates are unchanged apart from simplification of map outlines.
+Both files are stored inside the app, so the map and places work without Wi-Fi or mobile data.
+No API key is used.

@@ -117,7 +117,7 @@ Message status is local. It is not a delivery or read receipt.
 
 | Feature | Where | Notes |
 | --- | --- | --- |
-| What's below | Bottom bar, **What's below** | Shows the nearest place, the area below, and places ahead from an offline list. **Follow position** uses a location provider that is already on. Without a current fix, a flight plan gives a labeled schedule estimate. Map tiles need an internet connection. |
+| What's below | Bottom bar, **What's below** | Shows the nearest place, the area below, and places ahead from an offline list. **Follow position** uses a location provider that is already on. Without a current fix, a flight plan gives a labeled schedule estimate. The map and the worldwide places list are stored in the app, so they work without Wi-Fi or mobile data. The map shows coastlines, lakes, rivers, country and state borders, and place names from Natural Earth and GeoNames. It does not show satellite imagery or streets. **Where you are** names the country, state or region, sea, lake, or geographic area below the position. While **Follow position** is on, the **Flight path** card records positions from the device location, and the map draws that path as an amber line. The cyan line is the planned route from the flight plan. The recorded path stays in memory while AeroVerse is open, and **Clear flight path** removes it after confirmation. Recording stops when you leave What's below or the app goes to the background. |
 | Cabin controls | Bottom bar, **Cabin controls** | Drafts, nearby and persistent rooms, offline packs, and position export |
 | Flight tracker | **Tools** or **More** | Flight data from OpenSky, needs an internet connection |
 | Weather | **Tools** or **More** | Needs an internet connection for current data |
