@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>AeroVerse</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AeroVerse</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>AeroVerse uses Bluetooth to carry encrypted messages for conversations you joined between nearby AeroVerse devices, only when Bluetooth relay is turned on and Bluetooth is already on.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>AeroVerse uses Bluetooth to carry encrypted messages for conversations you joined between nearby AeroVerse devices, only when Bluetooth relay is turned on and Bluetooth is already on.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>AeroVerse uses the camera to scan AeroVerse room QR codes and personal QR codes.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>AeroVerse uses your location to show what is below the aircraft and to share your position in a conversation when you choose to.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>AeroVerse uses the microphone to measure cabin noise when you open the cabin noise page.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>AeroVerse uses your photo library when you choose a profile photo or a QR code image.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>AeroVerse uses the local Wi-Fi network to carry encrypted messages for conversations you joined with nearby devices on the same network.</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,44 @@
+# Dependencies and tool caches
+node_modules/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.dart_tool/
+.gradle/
+.kotlin/
+
+# Build output
+build/
+**/build/
+crates/*/target/
+coverage/
+
+# Machine-specific configuration
+local.properties
+*.iml
+.idea/
+
+# Signing material
+key.properties
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# Encrypted app data and local exports
+*.avs
+store.key
+design-proposals/export/
+design-proposals/**/*.xml
+
+# Screenshots captured from test phones contain conversations and profile details.
+design-proposals/*/
+
+# Design previews at the top of design-proposals stay in the repository.
+!design-proposals/*.png
+
+# Operating system files
+.DS_Store
+Thumbs.db
+*.log

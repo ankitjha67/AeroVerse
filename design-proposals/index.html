@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AeroVerse design proposals</title>
+<style>
+@font-face { font-family: Figtree; src: url("fonts/figtree-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: Figtree; src: url("fonts/figtree-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: Figtree; src: url("fonts/figtree-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+  --page: #e9e9e7;
+  --page-ink: #1d1d1d;
+  --page-muted: #666;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--page); color: var(--page-ink); font-family: Figtree, "Segoe UI", sans-serif; }
+.sheet { width: 1660px; margin: 0 auto; padding: 40px 40px 56px; }
+.intro { display: flex; justify-content: space-between; align-items: end; margin-bottom: 32px; }
+.intro h1 { margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+.intro p { margin: 8px 0 0; color: var(--page-muted); font-size: 16px; max-width: 780px; line-height: 1.45; }
+.note { font-size: 13px; color: var(--page-muted); }
+.options { display: grid; grid-template-columns: repeat(4, 390px); gap: 20px; align-items: start; }
+.option > h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.option > .desc { margin: 0 0 16px; min-height: 66px; font-size: 14px; line-height: 1.45; color: #4a4a4a; }
+.phones { display: flex; flex-direction: column; gap: 20px; }
+.phone { width: 390px; height: 844px; overflow: hidden; position: relative; border-radius: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 18px 40px -24px rgba(0,0,0,.35); }
+.caption { margin: 8px 4px 0; font-size: 13px; color: #555; }
+.current-shot { width: 390px; height: 844px; object-fit: cover; display: block; border-radius: 28px; }
+.icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+button { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* A: Astryx Neutral, light */
+.neutral { --bg: #f1f1f1; --surface: #ffffff; --text: #111111; --text-2: #474747; --muted: #737373; --line: rgba(0,0,0,.08); --line-strong: #d4d4d4; --accent: #1b1b1b; --on-accent: #ffffff; --bubble-out: #e4e4e4; --bubble-in: #ffffff; background: var(--bg); color: var(--text); font-family: Figtree, "Segoe UI", sans-serif; }
+.neutral .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 28px; font-size: 14px; font-weight: 500; }
+.neutral .appbar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; }
+.neutral .appbar h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.neutral .iconbtn { width: 44px; height: 44px; border: 0; background: none; color: var(--text); display: grid; place-items: center; border-radius: 12px; }
+.neutral .search { margin: 4px 16px 12px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--muted); font-size: 15px; }
+.neutral .filters { display: flex; gap: 8px; padding: 0 16px 12px; }
+.neutral .filters span { height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line-strong); display: inline-flex; align-items: center; font-size: 14px; color: var(--text-2); background: transparent; }
+.neutral .filters span.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.neutral .rows { background: var(--surface); margin: 0 16px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+.neutral .row { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 16px; min-height: 72px; border-bottom: 1px solid var(--line); }
+.neutral .row:last-child { border-bottom: 0; }
+.neutral .avatar { width: 44px; height: 44px; border-radius: 50%; background: #e6e6e6; color: #262626; display: grid; place-items: center; font-weight: 500; font-size: 15px; }
+.neutral .row b { display: block; font-size: 16px; font-weight: 500; }
+.neutral .row small { display: block; margin-top: 2px; color: var(--text-2); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+.neutral .meta { text-align: right; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-variant-numeric: tabular-nums; }
+.neutral .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 12px; display: grid; place-items: center; }
+.neutral .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px 16px; }
+.neutral .nav div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.neutral .nav div.on { color: var(--text); font-weight: 500; }
+.neutral .fab { position: absolute; right: 20px; bottom: 96px; height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.neutral .thread-head { height: 64px; display: grid; grid-template-columns: 44px 40px 1fr 44px; align-items: center; gap: 4px; padding: 0 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.neutral .thread-head b { font-size: 16px; font-weight: 600; display: block; }
+.neutral .thread-head small { color: var(--text-2); font-size: 13px; }
+.neutral .messages { padding: 16px; display: flex; flex-direction: column; gap: 8px; height: 620px; background: var(--bg); }
+.neutral .day { align-self: center; font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+.neutral .bubble { max-width: 78%; padding: 10px 12px 8px; border-radius: 16px; font-size: 15px; line-height: 1.4; border: 1px solid var(--line); }
+.neutral .bubble.in { align-self: flex-start; background: var(--bubble-in); border-bottom-left-radius: 6px; }
+.neutral .bubble.out { align-self: flex-end; background: var(--bubble-out); border-bottom-right-radius: 6px; }
+.neutral .bubble .who { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.neutral .bubble .time { display: block; margin-top: 4px; text-align: right; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.neutral .composer { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px 24px; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center; }
+.neutral .field { height: 44px; border: 1px solid var(--line-strong); border-radius: 12px; display: flex; align-items: center; padding: 0 14px; color: var(--muted); background: #fff; }
+.neutral .send { width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.neutral .below { padding: 8px 16px 0; }
+.neutral .map { height: 300px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #dfe4dc; position: relative; }
+.neutral .place { margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.neutral .place .label { color: var(--text-2); font-size: 14px; }
+.neutral .place h4 { margin: 4px 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.neutral .place p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.5; }
+.neutral .facts { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.neutral .facts div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.neutral .facts small { display: block; color: var(--muted); font-size: 13px; }
+.neutral .facts b { font-size: 16px; font-weight: 500; }
+.tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+.neutral .tag { background: #e8f3ea; color: #1f6b36; }
+
+/* B: Hallmark Wayfind */
+.wayfind { --paper: #f1f2f4; --paper-2: #e4e6ea; --paper-3: #fdfdfe; --ink: #171a22; --ink-2: #3a3e48; --muted: #676c76; --rule: #c5c9d0; --accent: #2347d6; --amber: #f0c34a; background: var(--paper); color: var(--ink); font-family: "Chivo Mono", Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; }
+.wayfind .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 13px; font-weight: 500; background: var(--ink); color: var(--paper); }
+.wayfind .appbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 2px solid var(--ink); }
+.wayfind .appbar h3 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+.wayfind .iconbtn { width: 44px; height: 44px; border: 2px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; }
+.wayfind .route { margin: 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper-3); padding: 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.wayfind .route .code { font-size: 32px; font-weight: 800; line-height: 1; }
+.wayfind .route small { display: block; margin-top: 6px; color: #c9ccd3; font-size: 12px; }
+.wayfind .route .line { height: 2px; background: var(--paper-3); position: relative; width: 72px; }
+.wayfind .route .line::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 8px solid var(--paper-3); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.wayfind .route .right { text-align: right; }
+.wayfind .search { margin: 0 16px 12px; height: 48px; border: 2px solid var(--ink); background: var(--paper-3); display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--muted); font-size: 14px; }
+.wayfind .tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 16px 16px; border: 2px solid var(--ink); }
+.wayfind .tabs span { height: 40px; display: grid; place-items: center; font-size: 13px; font-weight: 500; border-right: 2px solid var(--ink); }
+.wayfind .tabs span:last-child { border-right: 0; }
+.wayfind .tabs span.on { background: var(--ink); color: var(--paper-3); }
+.wayfind .list { margin: 0 16px; border: 2px solid var(--ink); background: var(--paper-3); }
+.wayfind .item { display: grid; grid-template-columns: 8px 1fr auto; gap: 12px; padding: 14px 12px; border-bottom: 1px solid var(--rule); min-height: 72px; align-items: center; }
+.wayfind .item:last-child { border-bottom: 0; }
+.wayfind .swatch { width: 8px; height: 32px; background: var(--accent); }
+.wayfind .swatch.quiet { background: var(--rule); }
+.wayfind .item b { display: block; font-size: 16px; font-weight: 800; }
+.wayfind .item small { display: block; margin-top: 4px; color: var(--ink-2); font-size: 13px; }
+.wayfind .item .when { font-size: 13px; font-weight: 500; text-align: right; }
+.wayfind .item .unread { display: inline-block; margin-top: 6px; background: var(--amber); color: var(--ink); font-weight: 800; padding: 2px 6px; font-size: 12px; }
+.wayfind .actions { position: absolute; left: 16px; right: 16px; bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wayfind .btn { height: 52px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font-weight: 800; font-size: 15px; }
+.wayfind .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wayfind .thread { background: var(--paper); }
+.wayfind .thread .appbar { background: var(--paper-3); }
+.wayfind .msgs { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.wayfind .msg { border: 2px solid var(--ink); background: var(--paper-3); padding: 12px; max-width: 84%; }
+.wayfind .msg.out { align-self: flex-end; background: var(--ink); color: var(--paper-3); }
+.wayfind .msg .who { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+.wayfind .msg.out .who { color: var(--amber); }
+.wayfind .msg p { margin: 0; font-size: 15px; line-height: 1.45; }
+.wayfind .msg .time { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: right; }
+.wayfind .msg.out .time { color: #c9ccd3; }
+.wayfind .composer { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid var(--ink); background: var(--paper-3); padding: 12px 16px 24px; display: grid; grid-template-columns: 1fr 96px; gap: 8px; }
+.wayfind .composer .field { height: 48px; border: 2px solid var(--ink); display: flex; align-items: center; padding: 0 12px; color: var(--muted); font-size: 14px; }
+.wayfind .composer .send { height: 48px; border: 2px solid var(--accent); background: var(--accent); color: white; font-weight: 800; }
+.wayfind .board { margin: 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper-3); }
+.wayfind .board .head { padding: 16px; border-bottom: 2px solid var(--paper-3); }
+.wayfind .board .head small { color: #c9ccd3; font-size: 13px; }
+.wayfind .board .head h4 { margin: 6px 0 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.wayfind .board .line-row { display: grid; grid-template-columns: 1fr auto; padding: 14px 16px; border-bottom: 1px solid #3b3f49; font-size: 14px; }
+.wayfind .board .line-row:last-child { border-bottom: 0; }
+.wayfind .board .line-row b { color: var(--amber); font-weight: 800; }
+.wayfind .near { margin: 0 16px; border: 2px solid var(--ink); background: var(--paper-3); }
+.wayfind .near div { display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.wayfind .near div:last-child { border-bottom: 0; }
+.wayfind .mapframe { margin: 16px; height: 220px; border: 2px solid var(--ink); overflow: hidden; background: #d9ddd4; }
+
+/* C: cabin night, quiet dark */
+.night { --bg: #141516; --s1: #1c1d1f; --s2: #242527; --text: #f2f2f0; --text-2: #b4b4b0; --muted: #85857f; --line: rgba(255,255,255,.09); --accent: #d8c7a1; --accent-ink: #1a1812; background: var(--bg); color: var(--text); font-family: Figtree, "Segoe UI", sans-serif; }
+.night .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 28px; font-size: 14px; font-weight: 500; }
+.night .appbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; }
+.night .appbar h3 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+.night .iconbtn { width: 44px; height: 44px; border: 0; background: none; color: var(--text-2); display: grid; place-items: center; }
+.night .flight { margin: 0 16px 16px; padding: 16px; background: var(--s1); border-radius: 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.night .flight small { color: var(--text-2); font-size: 13px; }
+.night .flight b { display: block; font-size: 20px; font-weight: 500; margin-top: 2px; }
+.night .flight .go { color: var(--accent); font-size: 14px; font-weight: 500; }
+.night .search { margin: 0 16px 8px; height: 44px; border-radius: 12px; background: var(--s1); display: flex; align-items: center; gap: 10px; padding: 0 14px; color: var(--muted); font-size: 15px; }
+.night .filters { display: flex; gap: 20px; padding: 8px 20px 4px; border-bottom: 1px solid var(--line); }
+.night .filters span { font-size: 14px; color: var(--muted); padding-bottom: 10px; }
+.night .filters span.on { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+.night .row { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 14px 20px; min-height: 76px; border-bottom: 1px solid var(--line); }
+.night .avatar { width: 48px; height: 48px; border-radius: 14px; background: var(--s2); display: grid; place-items: center; color: var(--text-2); font-weight: 500; }
+.night .row b { display: block; font-size: 16px; font-weight: 500; }
+.night .row small { display: block; margin-top: 3px; color: var(--text-2); font-size: 14px; max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.night .meta { text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.night .count { display: inline-block; margin-top: 6px; color: var(--accent); font-weight: 600; font-size: 13px; }
+.night .nav { position: absolute; bottom: 0; left: 0; right: 0; height: 78px; background: var(--s1); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px 18px; border-top: 1px solid var(--line); }
+.night .nav div { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+.night .nav div.on { color: var(--text); }
+.night .fab { position: absolute; right: 20px; bottom: 98px; width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); border: 0; display: grid; place-items: center; }
+.night .thread-head { height: 68px; display: grid; grid-template-columns: 44px 44px 1fr 44px; align-items: center; background: var(--s1); padding: 0 8px; }
+.night .thread-head b { font-weight: 500; font-size: 17px; }
+.night .thread-head small { display: block; color: var(--text-2); font-size: 13px; }
+.night .messages { padding: 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+.night .bubble { max-width: 80%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.45; }
+.night .bubble.in { background: var(--s2); align-self: flex-start; border-bottom-left-radius: 6px; }
+.night .bubble.out { background: #3a352b; align-self: flex-end; border-bottom-right-radius: 6px; }
+.night .bubble .who { display: block; color: var(--accent); font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.night .bubble .time { display: block; text-align: right; margin-top: 4px; font-size: 11px; color: var(--text-2); }
+.night .day { align-self: center; color: var(--muted); font-size: 12px; }
+.night .composer { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 12px 24px; background: var(--s1); display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center; }
+.night .field { height: 44px; background: var(--s2); border-radius: 22px; display: flex; align-items: center; padding: 0 16px; color: var(--muted); }
+.night .send { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); border: 0; display: grid; place-items: center; }
+.night .below-hero { margin: 4px 16px 0; height: 330px; border-radius: 20px; overflow: hidden; position: relative; background: #20262a; }
+.night .below-hero .overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; background: linear-gradient(to top, rgba(10,11,12,.92), rgba(10,11,12,0)); }
+.night .below-hero .overlay small { color: var(--text-2); }
+.night .below-hero h4 { margin: 4px 0; font-size: 30px; font-weight: 500; letter-spacing: -0.02em; }
+.night .below-hero p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.45; }
+.night .facts { margin: 12px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.night .facts div { background: var(--s1); border-radius: 14px; padding: 14px; }
+.night .facts small { display: block; color: var(--muted); font-size: 13px; }
+.night .facts b { font-weight: 500; font-size: 16px; }
+.night .relay { margin: 4px 16px; padding: 16px; background: var(--s1); border-radius: 16px; display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.night .relay b { font-weight: 500; display: block; }
+.night .relay small { color: var(--text-2); font-size: 13px; line-height: 1.4; display: block; margin-top: 4px; }
+.night .tag { background: #26352c; color: #9fd3ad; }
+
+.map-svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-cabin" viewBox="0 0 24 24"><path d="M4 15c3-6 13-6 16 0"/><path d="M3 18h18"/><circle cx="12" cy="7" r="2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3-7z"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m8 12 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l8-8"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+</svg>
+
+<main class="sheet">
+  <header class="intro">
+    <div>
+      <h1>AeroVerse redesign proposals</h1>
+      <p>Three directions for the Flutter app, shown before any screen is changed. Chat names and messages here are sample content for comparing layouts. Features and navigation stay the same.</p>
+    </div>
+    <div class="note">Phone size 390 × 844</div>
+  </header>
+
+  <section class="options">
+    <article class="option">
+      <h2>Current app</h2>
+      <p class="desc">Dark navy surfaces, blue accents, gradient app bar, and uppercase section labels on cabin controls.</p>
+      <div class="phones">
+        <div><img class="current-shot" src="current/home-small.png" alt="Current AeroVerse chat home on the phone"></div>
+        <div class="caption">Chat home, captured on LE2111</div>
+        <div><img class="current-shot" src="current/cabin-small.png" alt="Current AeroVerse cabin controls on the phone"></div>
+        <div class="caption">Cabin controls, captured on LE2111. The title is cut off as Cabin c...</div>
+      </div>
+    </article>
+
+    <article class="option">
+      <h2>A. Neutral conversation</h2>
+      <p class="desc">Astryx Neutral theme with Figtree. Light grey surfaces, rows instead of cards, one dark accent. Based on the Astryx chat components.</p>
+      <div class="phones">
+        <div>
+          <div class="phone neutral">
+            <div class="status"><span>13:58</span><span>100%</span></div>
+            <div class="appbar"><h3>Chats</h3><button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button></div>
+            <div class="search"><svg class="icon"><use href="#i-search"/></svg>Search chats</div>
+            <div class="filters"><span class="on">All</span><span>Unread</span><span>Groups</span><span>Starred</span></div>
+            <div class="rows">
+              <div class="row"><div class="avatar">CC</div><div><b>Cabin crew</b><small>Seat 4F: Boarding starts soon</small></div><div class="meta"><span>13:27</span><span class="count">1</span></div></div>
+              <div class="row"><div class="avatar">12</div><div><b>Seat 12A</b><small>Window seat is free</small></div><div class="meta"><span>13:20</span><span>Sent to relay</span></div></div>
+              <div class="row"><div class="avatar">CD</div><div><b>cabin_desk</b><small>chat_seat_note</small></div><div class="meta"><span>12:58</span><span>Retained</span></div></div>
+            </div>
+            <button class="fab"><svg class="icon"><use href="#i-edit"/></svg>New chat</button>
+            <nav class="nav">
+              <div class="on"><svg class="icon"><use href="#i-chat"/></svg>Chats</div>
+              <div><svg class="icon"><use href="#i-map"/></svg>What's below</div>
+              <div><svg class="icon"><use href="#i-cabin"/></svg>Cabin</div>
+              <div><svg class="icon"><use href="#i-grid"/></svg>Tools</div>
+            </nav>
+          </div>
+          <div class="caption">Chat list</div>
+        </div>
+        <div>
+          <div class="phone neutral">
+            <div class="status"><span>13:58</span><span>100%</span></div>
+            <div class="thread-head">
+              <button class="iconbtn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+              <div class="avatar" style="width:40px;height:40px">CC</div>
+              <div><b>Cabin crew</b><small>Relay room, joined with code</small></div>
+              <button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button>
+            </div>
+            <div class="messages">
+              <div class="day">Today</div>
+              <div class="bubble in"><span class="who">Seat 4F</span>Boarding starts soon<span class="time">13:27, Received</span></div>
+              <div class="bubble out">Window seat is free<span class="time">13:29, Sent to relay</span></div>
+              <div class="bubble in"><span class="who">Computer peer</span>Hello phone from the computer peer<span class="time">13:27, Received</span></div>
+              <div class="bubble out">Reply from phone.<span class="time">13:29, Sent to relay</span></div>
+            </div>
+            <div class="composer">
+              <button class="iconbtn" aria-label="Attach file"><svg class="icon"><use href="#i-clip"/></svg></button>
+              <div class="field">Message</div>
+              <button class="send" aria-label="Send message"><svg class="icon"><use href="#i-send"/></svg></button>
+            </div>
+          </div>
+          <div class="caption">Conversation in a relay room</div>
+        </div>
+        <div>
+          <div class="phone neutral">
+            <div class="status"><span>13:58</span><span>100%</span></div>
+            <div class="appbar"><h3>What's below</h3><button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button></div>
+            <div class="below">
+              <div class="map">
+                <svg class="map-svg" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice" aria-label="Offline map preview">
+                  <rect width="360" height="300" fill="#dfe5dc"/>
+                  <path d="M0 210 C80 180 120 230 200 190 S300 150 360 180 V300 H0Z" fill="#c9d6c4"/>
+                  <path d="M40 0 C70 80 30 140 90 300" stroke="#b7c3d6" stroke-width="10" fill="none"/>
+                  <path d="M0 120 L360 90" stroke="#ffffff" stroke-width="3"/>
+                  <path d="M180 0 L210 300" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M60 250 L300 40" stroke="#1b1b1b" stroke-width="2" stroke-dasharray="6 6"/>
+                  <circle cx="190" cy="138" r="8" fill="#1b1b1b"/>
+                  <circle cx="190" cy="138" r="18" fill="none" stroke="#1b1b1b"/>
+                </svg>
+              </div>
+              <div class="place">
+                <span class="tag">Observed device fix</span>
+                <h4>Over Gurugram</h4>
+                <p>Haryana, India. The position comes from the device location already enabled on this phone.</p>
+              </div>
+              <div class="facts">
+                <div><small>Flight plan</small><b>DEL to BOM</b></div>
+                <div><small>Nearby relay</small><b>Off</b></div>
+              </div>
+            </div>
+            <nav class="nav">
+              <div><svg class="icon"><use href="#i-chat"/></svg>Chats</div>
+              <div class="on"><svg class="icon"><use href="#i-map"/></svg>What's below</div>
+              <div><svg class="icon"><use href="#i-cabin"/></svg>Cabin</div>
+              <div><svg class="icon"><use href="#i-grid"/></svg>Tools</div>
+            </nav>
+          </div>
+          <div class="caption">What's below</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="option">
+      <h2>B. Wayfind</h2>
+      <p class="desc">Hallmark Wayfind theme, dealt for this travel app. Departure-board type, square borders, cobalt for live actions, amber for figures on dark plates.</p>
+      <div class="phones">
+        <div>
+          <div class="phone wayfind">
+            <div class="status"><span>13:58</span><span>India</span></div>
+            <div class="appbar"><h3>AeroVerse</h3><button class="iconbtn" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button></div>
+            <div class="route">
+              <div><div class="code">DEL</div><small>Delhi</small></div>
+              <div class="line"></div>
+              <div class="right"><div class="code">BOM</div><small>Mumbai</small></div>
+            </div>
+            <div class="search"><svg class="icon"><use href="#i-search"/></svg>Search chats</div>
+            <div class="tabs"><span class="on">All</span><span>Unread</span><span>Groups</span><span>Starred</span></div>
+            <div class="list">
+              <div class="item"><div class="swatch"></div><div><b>Cabin crew</b><small>Seat 4F: Boarding starts soon</small></div><div class="when">13:27<br><span class="unread">1 new</span></div></div>
+              <div class="item"><div class="swatch quiet"></div><div><b>Seat 12A</b><small>Window seat is free</small></div><div class="when">13:20<br>Sent to relay</div></div>
+              <div class="item"><div class="swatch quiet"></div><div><b>cabin_desk</b><small>chat_seat_note</small></div><div class="when">12:58<br>Retained</div></div>
+            </div>
+            <div class="actions"><button class="btn">What's below</button><button class="btn primary">New chat</button></div>
+          </div>
+          <div class="caption">Chat list with the flight plan</div>
+        </div>
+        <div>
+          <div class="phone wayfind thread">
+            <div class="status"><span>13:58</span><span>India</span></div>
+            <div class="appbar">
+              <button class="iconbtn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+              <h3 style="font-size:22px">Cabin crew</h3>
+              <button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button>
+            </div>
+            <div class="msgs">
+              <div class="msg"><div class="who">Seat 4F</div><p>Boarding starts soon</p><div class="time">13:27, Received</div></div>
+              <div class="msg out"><div class="who">You</div><p>Window seat is free</p><div class="time">13:29, Sent to relay</div></div>
+              <div class="msg"><div class="who">Computer peer</div><p>Hello phone from the computer peer</p><div class="time">13:27, Received</div></div>
+              <div class="msg out"><div class="who">You</div><p>Reply from phone.</p><div class="time">13:29, Sent to relay</div></div>
+            </div>
+            <div class="composer"><div class="field">Message</div><button class="send">Send</button></div>
+          </div>
+          <div class="caption">Conversation in a relay room</div>
+        </div>
+        <div>
+          <div class="phone wayfind">
+            <div class="status"><span>13:58</span><span>India</span></div>
+            <div class="appbar">
+              <button class="iconbtn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+              <h3 style="font-size:22px">What's below</h3>
+              <button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button>
+            </div>
+            <div class="board">
+              <div class="head"><small>Observed device fix from network</small><h4>Over Gurugram</h4></div>
+              <div class="line-row"><span>Region</span><b>Haryana, India</b></div>
+              <div class="line-row"><span>Flight plan</span><b>DEL to BOM</b></div>
+              <div class="line-row"><span>Position source</span><b>Observed</b></div>
+            </div>
+            <div class="mapframe">
+              <svg class="map-svg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" aria-label="Offline map preview">
+                <rect width="360" height="220" fill="#d9ddd4"/>
+                <path d="M0 160 C90 130 130 180 210 140 S300 110 360 130 V220 H0Z" fill="#c3cfbd"/>
+                <path d="M50 0 C80 70 40 120 100 220" stroke="#aebbd0" stroke-width="9" fill="none"/>
+                <path d="M0 90 L360 70" stroke="#fff" stroke-width="3"/>
+                <path d="M70 190 L310 30" stroke="#171a22" stroke-width="2" stroke-dasharray="6 6"/>
+                <rect x="180" y="96" width="14" height="14" fill="#2347d6"/>
+              </svg>
+            </div>
+            <div class="near">
+              <div><span>Stranger discovery</span><span>Closed</span></div>
+              <div><span>Nearby relay</span><span>Off</span></div>
+            </div>
+          </div>
+          <div class="caption">What's below as a status board</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="option">
+      <h2>C. Cabin night</h2>
+      <p class="desc">A quiet dark theme for a dim cabin. Neutral charcoal surfaces, a warm sand accent used sparingly, and a thin line drawing for the relay.</p>
+      <div class="phones">
+        <div>
+          <div class="phone night">
+            <div class="status"><span>13:58</span><span>100%</span></div>
+            <div class="appbar"><h3>AeroVerse</h3><button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button></div>
+            <div class="flight"><div><small>What's below</small><b>Over Gurugram</b></div><span class="go">Open</span></div>
+            <div class="search"><svg class="icon"><use href="#i-search"/></svg>Search chats</div>
+            <div class="filters"><span class="on">All</span><span>Unread</span><span>Groups</span><span>Starred</span></div>
+            <div class="row"><div class="avatar">CC</div><div><b>Cabin crew</b><small>Seat 4F: Boarding starts soon</small></div><div class="meta">13:27<span class="count" style="display:block">1</span></div></div>
+            <div class="row"><div class="avatar">12</div><div><b>Seat 12A</b><small>Window seat is free</small></div><div class="meta">13:20<span style="display:block">Sent to relay</span></div></div>
+            <div class="row"><div class="avatar">CD</div><div><b>cabin_desk</b><small>chat_seat_note</small></div><div class="meta">12:58<span style="display:block">Retained</span></div></div>
+            <button class="fab" aria-label="New chat"><svg class="icon"><use href="#i-plus"/></svg></button>
+            <nav class="nav">
+              <div class="on"><svg class="icon"><use href="#i-chat"/></svg>Chats</div>
+              <div><svg class="icon"><use href="#i-map"/></svg>What's below</div>
+              <div><svg class="icon"><use href="#i-cabin"/></svg>Cabin</div>
+              <div><svg class="icon"><use href="#i-grid"/></svg>Tools</div>
+            </nav>
+          </div>
+          <div class="caption">Chat list</div>
+        </div>
+        <div>
+          <div class="phone night">
+            <div class="status"><span>13:58</span><span>100%</span></div>
+            <div class="thread-head">
+              <button class="iconbtn" aria-label="Back"><svg class="icon"><use href="#i-back"/></svg></button>
+              <div class="avatar" style="width:40px;height:40px">CC</div>
+              <div><b>Cabin crew</b><small>Relay room, joined with code</small></div>
+              <button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button>
+            </div>
+            <div class="messages">
+              <div class="day">Today</div>
+              <div class="bubble in"><span class="who">Seat 4F</span>Boarding starts soon<span class="time">13:27, Received</span></div>
+              <div class="bubble out">Window seat is free<span class="time">13:29, Sent to relay</span></div>
+              <div class="bubble in"><span class="who">Computer peer</span>Hello phone from the computer peer<span class="time">13:27, Received</span></div>
+              <div class="bubble out">Reply from phone.<span class="time">13:29, Sent to relay</span></div>
+            </div>
+            <div class="relay">
+              <svg viewBox="0 0 120 80" width="120" height="80" aria-label="Line drawing of three devices passing a message" fill="none" stroke="#b4b4b0" stroke-width="1">
+                <path d="M8 52 L28 40 L48 52 L28 64 Z" fill="#1c1d1f"/>
+                <path d="M8 52 V60 L28 72 L48 60 V52"/>
+                <path d="M46 34 L66 22 L86 34 L66 46 Z" fill="#1c1d1f"/>
+                <path d="M46 34 V42 L66 54 L86 42 V34"/>
+                <path d="M84 52 L104 40 L116 47 L96 59 Z" fill="#1c1d1f"/>
+                <path d="M40 46 L52 40" stroke="#d8c7a1" stroke-dasharray="3 3"/>
+                <path d="M80 40 L90 46" stroke="#d8c7a1" stroke-dasharray="3 3"/>
+                <path d="M66 22 V14 L86 26 V34" />
+              </svg>
+              <div><b>Nearby relay</b><small>Forwards messages only for rooms joined on this device</small></div>
+            </div>
+            <div class="composer">
+              <button class="iconbtn" aria-label="Attach file"><svg class="icon"><use href="#i-clip"/></svg></button>
+              <div class="field">Message</div>
+              <button class="send" aria-label="Send message"><svg class="icon"><use href="#i-send"/></svg></button>
+            </div>
+          </div>
+          <div class="caption">Conversation with the relay line drawing</div>
+        </div>
+        <div>
+          <div class="phone night">
+            <div class="status"><span>13:58</span><span>100%</span></div>
+            <div class="appbar"><h3>What's below</h3><button class="iconbtn" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button></div>
+            <div class="below-hero">
+              <svg class="map-svg" viewBox="0 0 360 330" preserveAspectRatio="xMidYMid slice" aria-label="Offline map preview">
+                <rect width="360" height="330" fill="#20262a"/>
+                <path d="M0 220 C80 190 130 240 210 200 S300 160 360 190 V330 H0Z" fill="#293238"/>
+                <path d="M40 0 C80 90 30 160 100 330" stroke="#34424d" stroke-width="12" fill="none"/>
+                <path d="M0 130 L360 100" stroke="#3b474f" stroke-width="3"/>
+                <path d="M190 0 L220 330" stroke="#3b474f" stroke-width="2"/>
+                <path d="M50 280 L310 40" stroke="#d8c7a1" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="190" cy="150" r="6" fill="#d8c7a1"/>
+                <circle cx="190" cy="150" r="16" fill="none" stroke="#d8c7a1"/>
+              </svg>
+              <div class="overlay">
+                <span class="tag">Observed device fix</span>
+                <h4>Over Gurugram</h4>
+                <p>Haryana, India</p>
+              </div>
+            </div>
+            <div class="facts">
+              <div><small>Flight plan</small><b>DEL to BOM</b></div>
+              <div><small>Nearby relay</small><b>Off</b></div>
+            </div>
+            <nav class="nav">
+              <div><svg class="icon"><use href="#i-chat"/></svg>Chats</div>
+              <div class="on"><svg class="icon"><use href="#i-map"/></svg>What's below</div>
+              <div><svg class="icon"><use href="#i-cabin"/></svg>Cabin</div>
+              <div><svg class="icon"><use href="#i-grid"/></svg>Tools</div>
+            </nav>
+          </div>
+          <div class="caption">What's below</div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>

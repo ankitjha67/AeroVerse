@@ -1,0 +1,192 @@
+name|kind|region|country|lat|lon|radius_km|summary
+New Delhi|city|Delhi|India|28.61|77.21|0|Capital of India. Seat of Parliament and the Rashtrapati Bhavan.
+Gurugram|city|Haryana|India|28.46|77.03|0|Major city in Haryana in the Delhi National Capital Region.
+Faridabad|city|Haryana|India|28.41|77.32|0|Industrial city in Haryana in the Delhi National Capital Region.
+Noida|city|Uttar Pradesh|India|28.54|77.39|0|Planned city in Uttar Pradesh in the Delhi National Capital Region.
+Ghaziabad|city|Uttar Pradesh|India|28.67|77.45|0|City in Uttar Pradesh in the Delhi National Capital Region.
+Mumbai|city|Maharashtra|India|19.08|72.88|0|Capital of Maharashtra and India's largest financial centre.
+Kolkata|city|West Bengal|India|22.57|88.36|0|Capital of West Bengal, on the Hooghly River.
+Chennai|city|Tamil Nadu|India|13.08|80.27|0|Capital of Tamil Nadu, on the Bay of Bengal coast.
+Bengaluru|city|Karnataka|India|12.97|77.59|0|Capital of Karnataka and a major technology centre.
+Hyderabad|city|Telangana|India|17.39|78.49|0|Capital of Telangana. Home of the Charminar.
+Ahmedabad|city|Gujarat|India|23.02|72.57|0|Largest city in Gujarat, on the Sabarmati River.
+Gandhinagar|city|Gujarat|India|23.22|72.65|0|Capital of Gujarat.
+Pune|city|Maharashtra|India|18.52|73.86|0|Major city in Maharashtra on the Deccan Plateau.
+Jaipur|city|Rajasthan|India|26.91|75.79|0|Capital of Rajasthan, known as the Pink City.
+Lucknow|city|Uttar Pradesh|India|26.85|80.95|0|Capital of Uttar Pradesh, on the Gomti River.
+Kanpur|city|Uttar Pradesh|India|26.45|80.33|0|Industrial city on the Ganges in Uttar Pradesh.
+Agra|city|Uttar Pradesh|India|27.18|78.01|0|City on the Yamuna River, home of the Taj Mahal.
+Varanasi|city|Uttar Pradesh|India|25.32|82.97|0|Ancient city on the Ganges, known for its ghats.
+Prayagraj|city|Uttar Pradesh|India|25.44|81.85|0|City at the confluence of the Ganges and the Yamuna.
+Gorakhpur|city|Uttar Pradesh|India|26.76|83.37|0|City in eastern Uttar Pradesh.
+Meerut|city|Uttar Pradesh|India|28.98|77.71|0|City in western Uttar Pradesh.
+Jhansi|city|Uttar Pradesh|India|25.45|78.57|0|City known for its fort and for Rani Lakshmibai.
+Patna|city|Bihar|India|25.59|85.14|0|Capital of Bihar, on the Ganges.
+Ranchi|city|Jharkhand|India|23.34|85.31|0|Capital of Jharkhand.
+Jamshedpur|city|Jharkhand|India|22.80|86.20|0|Steel city in Jharkhand.
+Bhubaneswar|city|Odisha|India|20.30|85.82|0|Capital of Odisha, known as the Temple City.
+Cuttack|city|Odisha|India|20.46|85.88|0|Old city in Odisha on the Mahanadi delta.
+Puri|city|Odisha|India|19.81|85.83|0|Coastal pilgrimage town, home of the Jagannath Temple.
+Raipur|city|Chhattisgarh|India|21.25|81.63|0|Capital of Chhattisgarh.
+Bhopal|city|Madhya Pradesh|India|23.26|77.41|0|Capital of Madhya Pradesh, known as the City of Lakes.
+Indore|city|Madhya Pradesh|India|22.72|75.86|0|Largest city in Madhya Pradesh.
+Gwalior|city|Madhya Pradesh|India|26.22|78.18|0|City known for Gwalior Fort.
+Jabalpur|city|Madhya Pradesh|India|23.18|79.99|0|City on the Narmada River.
+Ujjain|city|Madhya Pradesh|India|23.18|75.78|0|Pilgrimage city on the Shipra River.
+Nagpur|city|Maharashtra|India|21.15|79.09|0|City near the geographic centre of India.
+Nashik|city|Maharashtra|India|20.00|73.79|0|City on the Godavari River in Maharashtra.
+Chhatrapati Sambhajinagar|city|Maharashtra|India|19.88|75.34|0|Maharashtra city near the Ajanta and Ellora caves.
+Kolhapur|city|Maharashtra|India|16.70|74.24|0|City in southern Maharashtra.
+Chandigarh|city|Chandigarh|India|30.73|76.78|0|Planned city designed by Le Corbusier. Capital of Punjab and Haryana.
+Amritsar|city|Punjab|India|31.63|74.87|0|City in Punjab, home of the Golden Temple.
+Ludhiana|city|Punjab|India|30.90|75.86|0|Largest city in Punjab.
+Shimla|city|Himachal Pradesh|India|31.10|77.17|0|Capital of Himachal Pradesh and a hill station.
+Dehradun|city|Uttarakhand|India|30.32|78.03|0|Capital of Uttarakhand, in the Doon Valley.
+Haridwar|city|Uttarakhand|India|29.95|78.16|0|Pilgrimage city where the Ganges leaves the Himalayan foothills.
+Srinagar|city|Jammu and Kashmir|India|34.08|74.80|0|Summer capital of Jammu and Kashmir, on Dal Lake.
+Jammu|city|Jammu and Kashmir|India|32.73|74.86|0|Winter capital of Jammu and Kashmir.
+Leh|city|Ladakh|India|34.16|77.58|0|Main town of Ladakh, at about 3,500 m elevation.
+Guwahati|city|Assam|India|26.14|91.74|0|Largest city in Assam, on the Brahmaputra.
+Dibrugarh|city|Assam|India|27.47|94.91|0|Tea city on the Brahmaputra in upper Assam.
+Silchar|city|Assam|India|24.83|92.78|0|City in the Barak Valley of Assam.
+Shillong|city|Meghalaya|India|25.58|91.89|0|Capital of Meghalaya.
+Imphal|city|Manipur|India|24.82|93.94|0|Capital of Manipur.
+Agartala|city|Tripura|India|23.83|91.28|0|Capital of Tripura.
+Aizawl|city|Mizoram|India|23.73|92.72|0|Capital of Mizoram.
+Kohima|city|Nagaland|India|25.67|94.11|0|Capital of Nagaland.
+Itanagar|city|Arunachal Pradesh|India|27.08|93.61|0|Capital of Arunachal Pradesh.
+Gangtok|city|Sikkim|India|27.33|88.61|0|Capital of Sikkim.
+Siliguri|city|West Bengal|India|26.73|88.40|0|Gateway city to Darjeeling, Sikkim, and the northeast.
+Darjeeling|city|West Bengal|India|27.04|88.26|0|Hill town known for its tea gardens.
+Thiruvananthapuram|city|Kerala|India|8.52|76.94|0|Capital of Kerala.
+Kochi|city|Kerala|India|9.93|76.27|0|Port city in Kerala on the Arabian Sea.
+Kozhikode|city|Kerala|India|11.26|75.78|0|Coastal city in northern Kerala.
+Coimbatore|city|Tamil Nadu|India|11.02|76.96|0|Industrial city in western Tamil Nadu.
+Madurai|city|Tamil Nadu|India|9.93|78.12|0|Temple city, home of the Meenakshi Temple.
+Tiruchirappalli|city|Tamil Nadu|India|10.80|78.69|0|City on the Kaveri River in Tamil Nadu.
+Puducherry|city|Puducherry|India|11.94|79.81|0|Coastal city with French colonial heritage.
+Mysuru|city|Karnataka|India|12.30|76.64|0|City in Karnataka known for the Mysore Palace.
+Mangaluru|city|Karnataka|India|12.91|74.86|0|Port city on the Karnataka coast.
+Hubballi|city|Karnataka|India|15.36|75.12|0|City in northern Karnataka.
+Belagavi|city|Karnataka|India|15.85|74.50|0|City in northern Karnataka near the Maharashtra border.
+Panaji|city|Goa|India|15.50|73.83|0|Capital of Goa, on the Mandovi River.
+Vijayawada|city|Andhra Pradesh|India|16.51|80.65|0|City on the Krishna River in Andhra Pradesh.
+Visakhapatnam|city|Andhra Pradesh|India|17.69|83.22|0|Port city on the Bay of Bengal.
+Tirupati|city|Andhra Pradesh|India|13.63|79.42|0|Temple town near the Tirumala hills.
+Warangal|city|Telangana|India|17.97|79.59|0|City known for its Kakatiya-era fort.
+Surat|city|Gujarat|India|21.17|72.83|0|Gujarat city known for diamond cutting and textiles.
+Vadodara|city|Gujarat|India|22.31|73.18|0|City in Gujarat, home of the Laxmi Vilas Palace.
+Rajkot|city|Gujarat|India|22.30|70.80|0|City in the Saurashtra region of Gujarat.
+Bhuj|city|Gujarat|India|23.25|69.67|0|Main town of the Kutch district.
+Udaipur|city|Rajasthan|India|24.59|73.71|0|Rajasthan city known as the City of Lakes.
+Jodhpur|city|Rajasthan|India|26.24|73.02|0|Rajasthan city known for Mehrangarh Fort.
+Jaisalmer|city|Rajasthan|India|26.92|70.91|0|Desert city in Rajasthan, known for its sandstone fort.
+Bikaner|city|Rajasthan|India|28.02|73.31|0|Desert city in northern Rajasthan.
+Ajmer|city|Rajasthan|India|26.45|74.64|0|Rajasthan city near Pushkar.
+Kota|city|Rajasthan|India|25.21|75.86|0|City on the Chambal River in Rajasthan.
+Sri Vijaya Puram|city|Andaman and Nicobar Islands|India|11.62|92.73|0|Capital of the Andaman and Nicobar Islands, formerly Port Blair.
+Kavaratti|city|Lakshadweep|India|10.57|72.64|0|Capital of Lakshadweep.
+Taj Mahal|landmark|Uttar Pradesh|India|27.175|78.042|0|Seventeenth-century marble mausoleum in Agra. UNESCO World Heritage Site.
+Qutub Minar|landmark|Delhi|India|28.524|77.185|0|Medieval minaret in Delhi begun around 1199. UNESCO World Heritage Site.
+Golden Temple|landmark|Punjab|India|31.620|74.877|0|Sikh gurdwara in Amritsar, also called Harmandir Sahib.
+Gateway of India|landmark|Maharashtra|India|18.922|72.835|0|Arch monument on the Mumbai waterfront, completed in 1924.
+Charminar|landmark|Telangana|India|17.361|78.474|0|Monument in Hyderabad built in 1591.
+Konark Sun Temple|landmark|Odisha|India|19.887|86.095|0|Thirteenth-century temple in Odisha. UNESCO World Heritage Site.
+Khajuraho Temples|landmark|Madhya Pradesh|India|24.852|79.922|0|Temple group known for its sculpture. UNESCO World Heritage Site.
+Ajanta Caves|landmark|Maharashtra|India|20.552|75.700|0|Buddhist rock-cut caves. UNESCO World Heritage Site.
+Ellora Caves|landmark|Maharashtra|India|20.026|75.179|0|Rock-cut temples of several faiths. UNESCO World Heritage Site.
+Hampi|landmark|Karnataka|India|15.335|76.460|0|Ruins of the Vijayanagara capital. UNESCO World Heritage Site.
+Sanchi Stupa|landmark|Madhya Pradesh|India|23.479|77.740|0|Buddhist stupa near Bhopal. UNESCO World Heritage Site.
+Statue of Unity|landmark|Gujarat|India|21.838|73.719|0|Statue of Sardar Vallabhbhai Patel, 182 m tall, near the Sardar Sarovar Dam.
+Mahabodhi Temple|landmark|Bihar|India|24.696|84.991|0|Temple at Bodh Gaya. UNESCO World Heritage Site.
+Nanda Devi|landmark|Uttarakhand|India|30.376|79.971|0|Highest peak entirely within India, 7,816 m.
+Kangchenjunga|landmark|Sikkim|India|27.703|88.148|0|Third-highest mountain on Earth, 8,586 m, on the India-Nepal border.
+Mount Everest|landmark|Koshi|Nepal|27.988|86.925|0|Highest mountain on Earth, 8,849 m, on the Nepal-China border.
+Kaziranga National Park|area|Assam|India|26.58|93.17|25|National park known for the one-horned rhinoceros. UNESCO World Heritage Site.
+Jim Corbett National Park|area|Uttarakhand|India|29.53|78.77|25|Oldest national park in India, established in 1936.
+Sundarbans|area|West Bengal|India and Bangladesh|21.95|88.90|60|Mangrove forest of the Ganges delta, home of the Bengal tiger.
+Rann of Kutch|area|Gujarat|India|23.80|70.00|100|Seasonal salt marsh in Gujarat.
+Thar Desert|area|Rajasthan|India and Pakistan|27.00|71.00|250|Large arid region in Rajasthan that extends into Pakistan.
+Deccan Plateau|area|Southern India|India|17.00|77.00|300|Large plateau covering much of southern and central India.
+Western Ghats (north)|area|Maharashtra|India|18.50|73.60|120|Mountain range along India's west coast. UNESCO World Heritage Site.
+Western Ghats (central)|area|Karnataka|India|13.50|75.30|120|Mountain range along India's west coast. UNESCO World Heritage Site.
+Western Ghats (south)|area|Kerala and Tamil Nadu|India|10.00|77.00|120|Mountain range along India's west coast. UNESCO World Heritage Site.
+Himalaya (Kashmir)|area|Jammu and Kashmir|India|34.50|76.00|150|Part of the Himalaya, the highest mountain range on Earth.
+Himalaya (Himachal)|area|Himachal Pradesh|India|32.00|77.50|120|Part of the Himalaya, the highest mountain range on Earth.
+Himalaya (Garhwal)|area|Uttarakhand|India|30.70|79.00|120|Part of the Himalaya, the highest mountain range on Earth.
+Himalaya (Nepal)|area|Nepal|Nepal|28.30|84.50|180|Part of the Himalaya, the highest mountain range on Earth.
+Himalaya (Sikkim)|area|Sikkim|India|27.70|88.40|80|Part of the Himalaya, the highest mountain range on Earth.
+Himalaya (Arunachal)|area|Arunachal Pradesh|India|28.00|93.50|150|Part of the Himalaya, the highest mountain range on Earth.
+Chilika Lake|area|Odisha|India|19.72|85.32|25|Largest coastal lagoon in India.
+Vembanad Lake|area|Kerala|India|9.60|76.40|20|Long backwater lake in Kerala.
+Sambhar Salt Lake|area|Rajasthan|India|26.95|75.08|20|Largest inland salt lake in India.
+Loktak Lake|area|Manipur|India|24.55|93.82|12|Freshwater lake in Manipur known for its floating islands.
+Arabian Sea (off Mumbai)|water|Arabian Sea|International waters|18.50|70.00|200|Part of the northern Indian Ocean west of India.
+Arabian Sea (off Kerala)|water|Arabian Sea|International waters|10.50|73.50|150|Part of the northern Indian Ocean west of India.
+Arabian Sea (central)|water|Arabian Sea|International waters|15.00|65.00|600|Open water of the northern Indian Ocean.
+Bay of Bengal (central)|water|Bay of Bengal|International waters|15.00|88.00|500|Largest bay in the world, east of India.
+Bay of Bengal (north)|water|Bay of Bengal|International waters|19.50|89.00|150|Northern Bay of Bengal, south of the Ganges delta.
+Bay of Bengal (off Chennai)|water|Bay of Bengal|International waters|12.50|83.00|180|Western Bay of Bengal, east of the Tamil Nadu coast.
+Laccadive Sea|water|Laccadive Sea|International waters|6.50|76.00|120|Sea between India, Sri Lanka, and the Maldives.
+Indian Ocean (south of India)|water|Indian Ocean|International waters|3.00|78.00|400|Open water of the Indian Ocean south of India and Sri Lanka.
+Andaman Sea|water|Andaman Sea|International waters|11.00|96.00|180|Sea between the Andaman Islands and Myanmar.
+Persian Gulf|water|Persian Gulf|International waters|27.00|51.50|150|Gulf between Iran and the Arabian Peninsula.
+Gulf of Oman|water|Gulf of Oman|International waters|24.80|58.50|80|Gulf linking the Arabian Sea to the Strait of Hormuz.
+Gulf of Thailand|water|Gulf of Thailand|International waters|10.00|101.50|150|Gulf of the South China Sea bordered by Thailand, Cambodia, and Vietnam.
+Mediterranean Sea (central)|water|Mediterranean Sea|International waters|35.00|18.00|350|Sea between southern Europe and North Africa.
+Caspian Sea|water|Caspian Sea|International waters|42.00|50.50|150|Largest inland body of water on Earth.
+North Atlantic Ocean|water|North Atlantic Ocean|International waters|50.00|-30.00|1200|Open water between Europe and North America.
+Karachi|city|Sindh|Pakistan|24.86|67.01|0|Largest city in Pakistan, on the Arabian Sea.
+Lahore|city|Punjab|Pakistan|31.55|74.34|0|Capital of Pakistan's Punjab province.
+Islamabad|city|Islamabad Capital Territory|Pakistan|33.68|73.05|0|Capital of Pakistan.
+Multan|city|Punjab|Pakistan|30.20|71.47|0|City in southern Punjab, Pakistan.
+Quetta|city|Balochistan|Pakistan|30.18|66.98|0|Capital of Balochistan province.
+Kabul|city|Kabul|Afghanistan|34.53|69.17|0|Capital of Afghanistan.
+Kandahar|city|Kandahar|Afghanistan|31.61|65.71|0|Major city in southern Afghanistan.
+Herat|city|Herat|Afghanistan|34.35|62.20|0|Major city in western Afghanistan.
+Tehran|city|Tehran|Iran|35.69|51.39|0|Capital of Iran.
+Isfahan|city|Isfahan|Iran|32.65|51.67|0|Historic Iranian city known for Naqsh-e Jahan Square.
+Shiraz|city|Fars|Iran|29.59|52.58|0|City in southern Iran near Persepolis.
+Mashhad|city|Razavi Khorasan|Iran|36.30|59.61|0|Second-largest city in Iran.
+Bandar Abbas|city|Hormozgan|Iran|27.18|56.27|0|Iranian port on the Strait of Hormuz.
+Muscat|city|Muscat|Oman|23.59|58.41|0|Capital of Oman.
+Dubai|city|Dubai|United Arab Emirates|25.20|55.27|0|Largest city in the United Arab Emirates.
+Abu Dhabi|city|Abu Dhabi|United Arab Emirates|24.45|54.38|0|Capital of the United Arab Emirates.
+Doha|city|Doha|Qatar|25.29|51.53|0|Capital of Qatar.
+Riyadh|city|Riyadh|Saudi Arabia|24.71|46.68|0|Capital of Saudi Arabia.
+Jeddah|city|Makkah|Saudi Arabia|21.49|39.19|0|Red Sea port city in Saudi Arabia.
+Kuwait City|city|Al Asimah|Kuwait|29.38|47.99|0|Capital of Kuwait.
+Baghdad|city|Baghdad|Iraq|33.31|44.36|0|Capital of Iraq, on the Tigris.
+Cairo|city|Cairo|Egypt|30.04|31.24|0|Capital of Egypt, on the Nile.
+Ankara|city|Ankara|Turkey|39.93|32.86|0|Capital of Turkey.
+Istanbul|city|Istanbul|Turkey|41.01|28.98|0|Largest city in Turkey, on the Bosphorus.
+Tbilisi|city|Tbilisi|Georgia|41.72|44.79|0|Capital of Georgia.
+Baku|city|Baku|Azerbaijan|40.41|49.87|0|Capital of Azerbaijan, on the Caspian Sea.
+Tashkent|city|Tashkent|Uzbekistan|41.30|69.24|0|Capital of Uzbekistan.
+Athens|city|Attica|Greece|37.98|23.73|0|Capital of Greece.
+Sofia|city|Sofia|Bulgaria|42.70|23.32|0|Capital of Bulgaria.
+Bucharest|city|Bucharest|Romania|44.43|26.10|0|Capital of Romania.
+Budapest|city|Budapest|Hungary|47.50|19.04|0|Capital of Hungary, on the Danube.
+Vienna|city|Vienna|Austria|48.21|16.37|0|Capital of Austria, on the Danube.
+Rome|city|Lazio|Italy|41.90|12.50|0|Capital of Italy.
+Munich|city|Bavaria|Germany|48.14|11.58|0|Capital of Bavaria.
+Zurich|city|Zurich|Switzerland|47.38|8.54|0|Largest city in Switzerland.
+Frankfurt|city|Hesse|Germany|50.11|8.68|0|Financial centre of Germany, on the Main.
+Paris|city|Ile-de-France|France|48.86|2.35|0|Capital of France.
+Amsterdam|city|North Holland|Netherlands|52.37|4.90|0|Capital of the Netherlands.
+London|city|England|United Kingdom|51.51|-0.13|0|Capital of the United Kingdom.
+Dublin|city|Leinster|Ireland|53.35|-6.26|0|Capital of Ireland.
+St. John's|city|Newfoundland and Labrador|Canada|47.56|-52.71|0|Capital of Newfoundland and Labrador.
+Boston|city|Massachusetts|United States|42.36|-71.06|0|Capital of Massachusetts.
+New York|city|New York|United States|40.71|-74.01|0|Largest city in the United States.
+Kathmandu|city|Bagmati|Nepal|27.72|85.32|0|Capital of Nepal.
+Thimphu|city|Thimphu|Bhutan|27.47|89.64|0|Capital of Bhutan.
+Dhaka|city|Dhaka|Bangladesh|23.81|90.41|0|Capital of Bangladesh.
+Chattogram|city|Chattogram|Bangladesh|22.36|91.78|0|Main seaport of Bangladesh.
+Colombo|city|Western Province|Sri Lanka|6.93|79.86|0|Largest city of Sri Lanka.
+Male|city|Male|Maldives|4.18|73.51|0|Capital of the Maldives.
+Yangon|city|Yangon|Myanmar|16.84|96.17|0|Largest city of Myanmar.
+Bangkok|city|Bangkok|Thailand|13.76|100.50|0|Capital of Thailand.
+Kuala Lumpur|city|Kuala Lumpur|Malaysia|3.14|101.69|0|Capital of Malaysia.
+Singapore|city|Singapore|Singapore|1.29|103.85|0|City-state at the southern tip of the Malay Peninsula.
+Hong Kong|city|Hong Kong|China|22.32|114.17|0|Special administrative region of China.

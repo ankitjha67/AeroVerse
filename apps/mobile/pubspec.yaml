@@ -1,0 +1,36 @@
+name: aeroverse
+description: AeroVerse cabin companion. Offline drafts, fail-closed radio policy.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  cryptography: ^2.9.0
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  http: ^1.2.0
+  latlong2: ^0.10.1
+  mobile_scanner: ^7.5.1
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/places_v1.csv
+    - assets/fonts/figtree.LICENSE.txt
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/figtree-latin-400-normal.ttf
+          weight: 400
+        - asset: assets/fonts/figtree-latin-500-normal.ttf
+          weight: 500
+        - asset: assets/fonts/figtree-latin-600-normal.ttf
+          weight: 600
