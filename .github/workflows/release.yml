@@ -195,7 +195,7 @@ jobs:
 
           Flight path: while Follow position is on, positions from the device location are recorded and drawn on the offline map. The Flight path card shows the recorded positions and the distance along the path.
 
-          iOS location: the iOS app includes location support for What's below. It has not been observed on an iPhone.
+          iOS location: the iOS app includes location support for What's below, and it contains the offline map files. It has not been observed on an iPhone.
 
           The README lists the app features, links directly to the installation files, explains Android updates, and includes steps for joining a flight group chat.
 

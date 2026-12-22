@@ -84,8 +84,8 @@ Details are in the [User guide](docs/USER_GUIDE.md) and [Settings](docs/SETTINGS
 | Bluetooth relay | Yes, observed between two Android phones | Not available. The Bluetooth switch says that Bluetooth relay is available on Android phones. |
 | Message and chat request notifications and notification sounds | Yes | Not available. The iOS notification channel is not implemented. Chat requests still appear as a dialog inside the app while it is open. |
 | File attachments, profile photo selection, QR code from an image, and export to a file | Yes | Not available. These use the Android file picker. |
-| Device location for What's below, microphone for noise level, and pressure sensor | Yes, when the device provides them | Location support is included in the iOS source and has not been compiled or observed on an iPhone. Microphone and pressure sensor are not available. |
-| Offline map and worldwide places in What's below | Yes, stored in the app | Included in the app files. The iOS app with this change has not been built. |
+| Device location for What's below, microphone for noise level, and pressure sensor | Yes, when the device provides them | Location support is included in the iOS app built by GitHub Actions and has not been observed on an iPhone. Microphone and pressure sensor are not available. |
+| Offline map and worldwide places in What's below | Yes, stored in the app | Yes, stored in the app. The iOS app built by GitHub Actions contains these files and has not been observed on an iPhone. |
 | Flight tracker, weather, and currency rates | Need an internet connection | Need an internet connection |
 
 ## Checks
